@@ -49,7 +49,7 @@
   display: flex;
   align-items: flex-end;
   gap: 2rem;
- 
+
 }
 
 .navbar-links a {
@@ -62,43 +62,15 @@
   color: #06b6d4;
 }
 
-.navbar-toggle {
-  display: none;
-  background: none;
-  border: none;
+.navbar-auth {
+  border: 0;
+  padding: 0;
+  background: transparent;
   color: #d1d5db;
-  font-size: 2rem;
+  font: inherit;
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
-  .navbar-links {
-    display: none;
-  }
-  .navbar-toggle {
-    display: block;
-    padding: 1.5rem;
-  }
-  .navbar-mobile-menu {
-    background: rgba(0,0,0,0.95);
-    position: absolute;
-    width: 100%;
-    left: 0;
-    top: 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid #06b6d4;
-    backdrop-filter: blur(4px);
-  }
-  .navbar-mobile-menu a {
-    color: #d1d5db;
-    text-decoration: none;
-    padding: 0.5rem 1.5rem;
-    transition: color 0.2s;
-  }
-  .navbar-mobile-menu a:hover {
-    color: #06b6d4;
-  }
+.navbar-auth:hover {
+  color: #06b6d4;
 }
