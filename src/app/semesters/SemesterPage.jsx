@@ -1,10 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import Card from '../../Components/Card';
-import { Calendar, BookOpen } from 'lucide-react';
-import { apiService } from '../../config/api';
-import ErrorBoundary from '../../Components/ErrorBoundary';
-import './index.css';
+'use client';
+import LibraryPageHeader from '@/components/LibraryPageHeader';
+import DecorativeBackground from '@/components/DecorativeBackground';
+
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from '@/lib/navigation';
+import Card from '@/components/Card';
+import { Calendar } from 'lucide-react';
+import { apiService } from '@/lib/api';
+import ErrorBoundary from '@/components/SharedErrorBoundary';
 
 const Semesters = () => {
   const navigate = useNavigate();
@@ -16,19 +19,6 @@ const Semesters = () => {
   const [syllabusData, setSyllabusData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  
-  // Use ref to track if component is mounted
-  const isMountedRef = useRef(true);
-
-  useEffect(() => {
-    // Reset mounted flag when component mounts
-    isMountedRef.current = true;
-    
-    // Cleanup function to set mounted flag to false
-    return () => {
-      isMountedRef.current = false;
-    };
-  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -37,9 +27,6 @@ const Semesters = () => {
     const br = params.get('branch') || '';
     const yr = params.get('year') || '';
 
-    // Only update state if component is still mounted
-    if (!isMountedRef.current) return;
-
     setRegulation(reg);
     setUniversity(uni);
     setBranch(br);
@@ -47,30 +34,33 @@ const Semesters = () => {
     setError(null);
 
     if (reg && uni && br && yr) {
+      let isActive = true;
       setLoading(true);
-      console.log('🔍 Fetching data for:', { reg, uni, br, yr });
-      
-      // Use the optimized API service
-      apiService.getSyllabusData()
-        .then(data => {
-          // Only update state if component is still mounted
-          if (!isMountedRef.current) return;
-          
-          console.log('📚 Full API response received');
-          const yearData = data?.[reg]?.[uni]?.[br]?.[yr] || {};
-          console.log('📖 Extracted year data:', yearData);
+
+      apiService.getYearSyllabus({ regulation: reg, university: uni, branch: br, year: yr })
+        .then((data) => {
+          if (!isActive) return;
+
+          const yearData = data?.semesters || data?.[reg]?.[uni]?.[br]?.[yr] || {};
           setSyllabusData(yearData);
           setLoading(false);
         })
-        .catch(err => {
-          // Only update state if component is still mounted
-          if (!isMountedRef.current) return;
-          
-          console.error('❌ Error loading syllabus data:', err);
+        .catch((err) => {
+          if (!isActive) return;
+
+          console.error('Error loading syllabus data:', err);
           setError(err.message || 'Failed to load data. Please try again.');
           setLoading(false);
         });
+
+      return () => {
+        isActive = false;
+      };
     }
+
+    setSyllabusData(null);
+    setLoading(false);
+    return undefined;
   }, [location]);
 
   // ✅ Use semester "1" and "2" for each year (to match your JSON)
@@ -109,24 +99,16 @@ const Semesters = () => {
   if (loading) {
     return (
       <div className="semesterpage-root">
-        <div className="semesterpage-bg">
-          <div className="bg-dot dot1"></div>
-          <div className="bg-dot dot2"></div>
-        </div>
-        <div className="semesterpage-header">
-          <button className="semesterpage-back" onClick={() => navigate(-1)}>←</button>
-          <div className="navbar-logo-header">
-            <BookOpen className="w-6 h-6 text-cyan-400" onClick={() => navigate('/')} />
-          </div>
-        </div>
+        <DecorativeBackground className="semesterpage-bg" dotCount={2} />
+        <LibraryPageHeader className="semesterpage-header" backButtonClassName="semesterpage-back" onBack={() => navigate(-1)} />
         <div className="semesterpage-main">
           <div className="semesterpage-titlebox">
             <h1>🔄 Loading Semesters...</h1>
             <p>Fetching semester data from server...</p>
-            <div style={{ 
-              marginTop: '20px', 
-              display: 'flex', 
-              alignItems: 'center', 
+            <div style={{
+              marginTop: '20px',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               gap: '10px'
             }}>
@@ -150,22 +132,14 @@ const Semesters = () => {
   if (error) {
     return (
       <div className="semesterpage-root">
-        <div className="semesterpage-bg">
-          <div className="bg-dot dot1"></div>
-          <div className="bg-dot dot2"></div>
-        </div>
-        <div className="semesterpage-header">
-          <button className="semesterpage-back" onClick={() => navigate(-1)}>←</button>
-          <div className="navbar-logo-header">
-            <BookOpen className="w-6 h-6 text-cyan-400" onClick={() => navigate('/')} />
-          </div>
-        </div>
+        <DecorativeBackground className="semesterpage-bg" dotCount={2} />
+        <LibraryPageHeader className="semesterpage-header" backButtonClassName="semesterpage-back" onBack={() => navigate(-1)} />
         <div className="semesterpage-main">
           <div className="semesterpage-titlebox">
             <h1>Error</h1>
             <p style={{ color: '#ff6b6b' }}>{error}</p>
-            <button 
-              onClick={() => window.location.reload()} 
+            <button
+              onClick={() => window.location.reload()}
               style={{ marginTop: '10px', padding: '8px 16px', backgroundColor: '#00ffff', color: '#000', border: 'none', borderRadius: '5px', cursor: 'pointer' }}
             >
               Retry
@@ -178,17 +152,9 @@ const Semesters = () => {
 
   return (
     <div className="semesterpage-root">
-      <div className="semesterpage-bg">
-        <div className="bg-dot dot1"></div>
-        <div className="bg-dot dot2"></div>
-      </div>
+      <DecorativeBackground className="semesterpage-bg" dotCount={2} />
 
-      <div className="semesterpage-header">
-        <button className="semesterpage-back" onClick={() => navigate(-1)}>←</button>
-        <div className="navbar-logo-header">
-          <BookOpen className="w-6 h-6 text-cyan-400" onClick={() => navigate('/')} />
-        </div>
-      </div>
+      <LibraryPageHeader className="semesterpage-header" backButtonClassName="semesterpage-back" onBack={() => navigate(-1)} />
 
       <div className="semesterpage-main">
         <div className="semesterpage-titlebox">
