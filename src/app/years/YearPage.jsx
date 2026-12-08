@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import Card from '../../Components/Card';
-import { BookOpen } from 'lucide-react';
-import './index.css';
+'use client';
+import DecorativeBackground from '@/components/DecorativeBackground';
+import LibraryPageHeader from '@/components/LibraryPageHeader';
+
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from '@/lib/navigation';
+import Card from '@/components/Card';
 
 const years = [
   { year: '1st Year', value: '1' },
@@ -32,28 +34,18 @@ const Years = () => {
   return (
     <div className="yearpage-root">
       {/* Animated Background */}
-      <div className="yearpage-bg">
-        <div className="bg-dot dot1"></div>
-        <div className="bg-dot dot2"></div>
-      </div>
+      <DecorativeBackground className="yearpage-bg" dotCount={2} />
 
       {/* Header */}
-      <div className="yearpage-header">
-        <button className="yearpage-back" onClick={() => navigate(-1)}>
-          ← 
-        </button>
-         <div className="navbar-logo-header">
-            <BookOpen className="w-6 h-6 text-cyan-400" onClick={() => navigate('/')}/>
-            </div>
-          </div>
+      <LibraryPageHeader className="yearpage-header" backButtonClassName="yearpage-back" onBack={() => navigate(-1)} />
 
       {/* Main Content */}
       <div className="yearpage-main">
         <div className="yearpage-titlebox">
           <h1>Select Academic Year</h1>
           <p>
-            <span className="yearpage-highlight">{regulation}</span> • 
-            <span className="yearpage-highlight">{university}</span> • 
+            <span className="yearpage-highlight">{regulation}</span> •
+            <span className="yearpage-highlight">{university}</span> •
             <span className="yearpage-highlight">{branch}</span>
           </p>
         </div>
