@@ -5,3 +5,6 @@
 .DS_Store
 /.env*
 !/.env.example
+
+# Independent Hugging Face Space clone (published to its own remote).
+/Chitti-AI-Cloud/

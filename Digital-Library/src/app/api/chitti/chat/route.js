@@ -44,6 +44,11 @@ export async function POST(request) {
     if (auth.errorResponse) return auth.errorResponse;
   }
 
+  if (process.env.CHITTI_PROVIDER === 'huggingface' && !requiresDocs) {
+    const { cloudChat } = await import('@/lib/chitti/cloud');
+    return cloudChat(request, payload, auth, false);
+  }
+
   try {
     const upstream = await fetch(`${getChittiBackendUrl()}/v1/chat`, {
       method: 'POST',
@@ -59,3 +64,6 @@ export async function POST(request) {
     return backendUnavailableResponse();
   }
 }
+
+// Allow queue wait plus bounded GPU execution on the deployment platform.
+export const maxDuration = 180;

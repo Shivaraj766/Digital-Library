@@ -7,6 +7,13 @@ export async function GET(request) {
   let model = null;
 
   try {
+    if (process.env.CHITTI_PROVIDER === 'huggingface') {
+      const { cloudHealth } = await import('@/lib/chitti/huggingface');
+      const data = await cloudHealth();
+      backendHealthy = Boolean(data);
+      backendReady = data?.status === 'ready';
+      model = data?.model || null;
+    } else {
     const base = getChittiBackendUrl();
     const healthResp = await fetch(`${base}/health`, {
       cache: 'no-store',
@@ -23,6 +30,7 @@ export async function GET(request) {
         backendReady = data?.status === 'ready';
         model = data?.model || null;
       }
+    }
     }
   } catch {
     backendHealthy = false;
