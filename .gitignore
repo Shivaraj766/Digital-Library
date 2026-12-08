@@ -1,0 +1,7 @@
+# Local Git metadata backups; never publish these.
+/.repository-backups/
+
+# Workspace-local files
+.DS_Store
+/.env*
+!/.env.example
