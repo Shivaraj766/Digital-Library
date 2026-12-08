@@ -1,20 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
 import { X, Search } from 'lucide-react';
 import allSubjectsData from './all_subjects_data.json';
-import './index.css';
 
-const ViewAllSubjects = ({ 
-  isOpen, 
-  onClose, 
-  onSubjectSelect, 
-  regulation, 
-  university, 
-  branch, 
-  year, 
-  semester 
+const ViewAllSubjects = ({
+  isOpen,
+  onClose,
+  university,
 }) => {
-  const navigate = useNavigate();
   const [allSubjects, setAllSubjects] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,7 +23,7 @@ const ViewAllSubjects = ({
   };
 
   // Load subjects data from JSON file based on university
-  const loadSubjectsData = () => {
+  const loadSubjectsData = useCallback(() => {
     try {
       setLoading(true);
       const subjects = getSubjectsByUniversity(university);
@@ -40,13 +34,13 @@ const ViewAllSubjects = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [university]);
 
   useEffect(() => {
     if (isOpen && university) {
       loadSubjectsData();
     }
-  }, [isOpen, university]);
+  }, [isOpen, university, loadSubjectsData]);
 
   const handleClose = () => {
     setSearchTerm('');
@@ -81,7 +75,7 @@ const ViewAllSubjects = ({
             <X className="w-6 h-6" />
           </button>
         </div>
-        
+
         <div className="subject-search-container">
           <Search className="search-icon" />
           <input
@@ -118,7 +112,7 @@ const ViewAllSubjects = ({
               ))}
             </div>
           )}
-          
+
           {!loading && filteredSubjects.length === 0 && (
             <div className="no-subjects-found">
               <p>No subjects found matching your search.</p>
