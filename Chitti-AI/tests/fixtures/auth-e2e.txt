@@ -1,0 +1,5 @@
+SYNTHETIC AUTHENTICATION TEST FIXTURE. This file is for integration testing only.
+The test project's verification phrase is violet lantern. The synthetic release
+check consists of uploading this file, retrieving its contents, and answering a
+question about the verification phrase. These sentences are test data, not
+academic material. This file may be removed after the authentication test.
