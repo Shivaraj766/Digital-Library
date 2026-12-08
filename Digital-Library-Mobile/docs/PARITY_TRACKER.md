@@ -25,7 +25,8 @@
 - Live Supabase two-user account isolation and native PKCE email/recovery deep links remain unverified against production Supabase until dedicated test account credentials and dashboard redirect allowlists are configured.
 
 ## Validation log
-- `Digital-Library`: 33/33 passed (`node --experimental-vm-modules --test tests/chitti-auth.test.mjs`), `npm run lint` passed, `npm run build` passed.
-- `Chitti-AI`: `uv run ruff check .` passed, `uv run ruff format --check .` passed, 159/159 deterministic `uv run pytest` passed, 3/3 live `uv run pytest -m live tests/integration/test_live.py tests/integration/test_live_auth.py -v -s` passed.
-- `Digital-Library-Mobile`: `flutter pub get` succeeded, `flutter analyze --no-pub` reported 0 issues, 33/33 `flutter test --concurrency=1 test/unit test/widget test/golden` passed, 1/1 `flutter test --dart-define=RUN_LIVE=true test/live/live_chitti_test.dart` passed, `node tool/verify_live_gateway.cjs` passed.
-- Builds: `flutter build apk --debug --dart-define-from-file=config/development.local.json` built `build/app/outputs/flutter-apk/app-debug.apk` (192 MB); `flutter build ios --debug --no-codesign --dart-define-from-file=config/development.local.json` built `build/ios/iphoneos/Runner.app` (68.3s after resolving `PDFium.xcframework`).
+- `Digital-Library`: 39/39 passed (`node --experimental-vm-modules --test tests/chitti-auth.test.mjs tests/chitti-cloud.test.mjs`), `npm run lint` passed, `npm run build` passed.
+- `Chitti-AI`: `uv run ruff check .` passed, `uv run ruff format --check .` passed, 159/159 deterministic `uv run pytest` passed, 3/3 live `uv run pytest -m live tests/integration/test_live.py tests/integration/test_live_auth.py -v -s` passed (from prior Chitti-AI verification).
+- `Digital-Library-Mobile`: `flutter analyze --no-pub` reported 0 issues, 40/40 `flutter test --concurrency=1 test/unit test/widget test/golden` passed.
+- Production API verification (`https://digital-library-x8wa.vercel.app`): `/api/health` 200, `/api/chitti/health` 200 (`Qwen/Qwen3-1.7B`), `/api/subjects?university=JNTUGV` 200 (77 subjects), `/api/syllabus` 200, unauthenticated `/api/chitti/documents` 401; `live_chitti_test.dart` passed General, Library, and CancelToken cancellation before hitting free ZeroGPU `429` cooldown.
+- Release build: `./tool/build_android_release.sh` built `build/app/outputs/flutter-apk/app-release.apk` (79.7 MB), verified via `aapt2` and `apksigner verify` (v2 signature with release `upload` keystore).

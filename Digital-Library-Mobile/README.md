@@ -24,19 +24,52 @@ Local Android/iOS handlers accept `digitallibrary://auth/callback`. Supabase SDK
 
 Sessions use platform secure storage. Private Chitti state resets when the authenticated user changes. Test two dedicated users before release. No persistent conversation browsing exists in the website backend.
 
+## Production builds
+
+Production builds target the deployed Next.js backend at `https://digital-library-x8wa.vercel.app` and the shared Supabase project (`SUPABASE_URL` + public `SUPABASE_PUBLISHABLE_KEY`). No server secrets (`CHITTI_CLOUD_SECRET`, `CHITTI_BACKEND_SHARED_SECRET`, `service_role`, or Hugging Face tokens) belong in Flutter or any mobile artifact.
+
+1. Populate ignored `config/production.local.json` from `config/production.example.json` (or `config/config.example.json`):
+   - `APP_ENV`: `"production"`
+   - `API_BASE_URL`: `"https://digital-library-x8wa.vercel.app"`
+   - `SUPABASE_URL`: existing HTTPS Supabase project URL
+   - `SUPABASE_PUBLISHABLE_KEY`: existing public `sb_publishable_...` (or legacy `anon`) key
+2. Optionally create gitignored `android/key.properties` and a release keystore (`*.jks`) for release signing.
+3. Build and validate:
+
+```sh
+./tool/build_android_release.sh
+# Optional split APKs by ABI:
+BUILD_MODE=split-apk ./tool/build_android_release.sh
+# Optional Play Store App Bundle:
+BUILD_MODE=aab ./tool/build_android_release.sh
+```
+
+Direct Flutter commands:
+
+```sh
+flutter build apk --release --dart-define-from-file=config/production.local.json
+flutter build apk --release --split-per-abi --dart-define-from-file=config/production.local.json
+flutter build appbundle --release --dart-define-from-file=config/production.local.json
+```
+
+If an APK is accidentally built without production `--dart-define-from-file` settings (leaving `API_BASE_URL` on loopback/HTTP, pointing to localhost/private hosts, or omitting Supabase keys when `APP_ENV=production`), `AppConfig.validate` rejects startup cleanly and displays non-secret diagnostics (`APP_ENV`, API origin, Supabase host, key presence).
+
 ## Quality checks
 
 ```sh
 flutter analyze --no-pub
-flutter test --concurrency=1
+flutter test --concurrency=1 test/unit test/widget test/golden
+flutter test --dart-define=RUN_LIVE=true --dart-define-from-file=config/production.local.json test/live/live_chitti_test.dart
 cd ../Digital-Library
-node --experimental-vm-modules --test tests/chitti-auth.test.mjs
+node --experimental-vm-modules --test tests/chitti-auth.test.mjs tests/chitti-cloud.test.mjs
 npm run lint
 ```
 
-Golden PNGs are native regression baselines, not proof of website parity. Regenerate deliberately with `flutter test --update-goldens --concurrency=1`; review their appearance. Test fixture responses are confined to tests. Live authentication/upload/isolation and physical-device profiling remain separate acceptance checks.
+Golden PNGs are native regression baselines, not proof of website parity. Regenerate deliberately with `flutter test --update-goldens --concurrency=1`; review their appearance. Test fixture responses are confined to tests. Physical-device install/profiling and native email confirmation/recovery against dedicated Supabase test accounts remain device-level acceptance checks.
 
 ## Builds
+
+Debug validation outputs:
 
 ```sh
 flutter build apk --debug --dart-define-from-file=config/development.local.json
@@ -44,7 +77,7 @@ flutter build appbundle --debug --dart-define-from-file=config/development.local
 flutter build ios --debug --no-codesign --dart-define-from-file=config/development.local.json
 ```
 
-These are development/unsigned validation outputs, not store releases. Release requires an actual HTTPS Next.js origin, public Supabase settings, a registered application identifier, final launcher assets, Android release keystore and Apple signing team/provisioning. Do not publish debug-signed artifacts. The generated Android release signing configuration is not a production key. Android licenses must be accepted by the user where required. Gradle is limited to one worker and a 2 GB heap for the 8 GB Mac.
+Release APK output (`app-release.apk`) uses `config/production.local.json` and `android/key.properties` when present. Keep `upload-keystore.jks` and `android/key.properties` backed up securely outside Git. Gradle is configured for 1 worker (`org.gradle.workers.max=1`, `GRADLE_OPTS="-Dorg.gradle.daemon=false"`) for the 8 GB Mac.
 
 ## Architecture and source parity
 

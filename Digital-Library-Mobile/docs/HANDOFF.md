@@ -1,9 +1,9 @@
 # Digital Library Mobile — Handoff
 
-Date: 2026-12-07
+Date: 2026-12-08
 
 ## Current implementation state
-Native Flutter Android/iOS client (`Digital-Library-Mobile`) is implemented and integrated with the shared Next.js gateway (`Digital-Library` on `127.0.0.1:3000`) and Chitti AI FastAPI + Ollama backend (`Chitti-AI` on `127.0.0.1:8000`, Ollama `127.0.0.1:11434` with `chitti:v0.1` and `all-minilm:22m`). Both Android debug APK and unsigned iOS debug builds succeed.
+Native Flutter Android/iOS client (`Digital-Library-Mobile`) is configured for production against `https://digital-library-x8wa.vercel.app` (backed by Vercel Next.js, shared Supabase `rqxfrsshrastphhffszr.supabase.co`, and Hugging Face ZeroGPU Space `shivaraj07/chitti-ai` serving `Qwen/Qwen3-1.7B`). Signed release APK `build/app/outputs/flutter-apk/app-release.apk` (79.7 MB) is built and verified via `aapt2` and `apksigner verify`.
 
 ## Completed tasks
 1. **Live Chitti AI integration & stream resilience:**
@@ -51,67 +51,33 @@ Native Flutter Android/iOS client (`Digital-Library-Mobile`) is implemented and 
 - `Digital-Library-Mobile/docs/PARITY_TRACKER.md`
 - `Digital-Library-Mobile/docs/HANDOFF.md`
 
-## Actual test results
+## Production release integration (2026-12-08)
+- Configured `config/production.example.json`, `config/config.example.json`, and gitignored `config/production.local.json` (`APP_ENV=production`, `API_BASE_URL=https://digital-library-x8wa.vercel.app`, shared public Supabase URL and `sb_publishable_` key).
+- Updated `AppConfig.validate` (`lib/src/core/config/app_config.dart`) to reject loopback, emulator (`10.0.2.2`), `.local`, and private IP hosts in production/release builds, require both Supabase public settings when `APP_ENV=production`, accept modern `sb_publishable_` keys, and expose non-secret diagnostics (`safeApiOrigin`, `safeSupabaseHost`).
+- Replaced the generic startup failure text in `lib/src/app/bootstrap.dart` with `StartupErrorScreen` and `safeStartupReason` displaying non-secret diagnostics (`APP_ENV`, `API_BASE_URL`, `SUPABASE_URL`, `SUPABASE_KEY` status) without exposing keys.
+- Updated `ApiClient` (`lib/src/core/network/api_client.dart`) with `180s` receive timeout, proactive 30s expiry refresh, single-flight `401` refresh + 1 retry guard (no infinite loop), and clearer `429`/`503`/`504`/timeout error mapping.
+- Updated `ChatController` & `ChittiScreen` so `refresh()` stays quiet when `503 backend_unavailable` occurs on private `/api/chitti/documents` while General & Digital Library modes stay online, surfacing truthful cloud document-RAG unavailability when opened or explicitly refreshed.
+- Updated `android/app/src/main/AndroidManifest.xml` (`<queries>` `ACTION_VIEW` for `https`/`http`), configured release keystore loading in `android/app/build.gradle.kts` (`android/key.properties` + `upload-keystore.jks`, gitignored), and added reproducible `tool/build_android_release.sh`.
+
+## Actual test & build results (latest run)
 - **Digital-Library:**
-  - `node --experimental-vm-modules --test tests/chitti-auth.test.mjs`: **33 passed, 0 failed**
-  - `npm run lint`: **passed (0 errors)**
-  - `npm run build`: **passed (23 routes built)**
-- **Chitti-AI:**
-  - `uv run ruff check .`: **passed**
-  - `uv run ruff format --check .`: **passed (55 files formatted)**
-  - `uv run pytest`: **159 passed, 3 live tests deselected**
-  - `uv run pytest -m live tests/integration/test_live.py tests/integration/test_live_auth.py -v -s`: **3 passed**
-- **Digital-Library-Mobile:**
-  - `flutter pub get`: **succeeded**
+  - `node --experimental-vm-modules --test tests/chitti-auth.test.mjs tests/chitti-cloud.test.mjs`: **39 passed, 0 failed**
+- **Digital-Library-Mobile (offline):**
   - `flutter analyze --no-pub`: **No issues found**
-  - `flutter test --concurrency=1 test/unit test/widget test/golden`: **33 passed, 0 failed**
-  - `flutter test --dart-define=RUN_LIVE=true test/live/live_chitti_test.dart`: **1 passed, 0 failed**
-  - `node tool/verify_live_gateway.cjs`: **passed** (health, stream events, abort cancel, post-cancel probe)
+  - `flutter test --concurrency=1 test/unit test/widget test/golden`: **40 passed, 0 failed** (including production config validation, `StartupErrorScreen` non-secret diagnostics, `ApiClient` single-retry 401 refresh, and `503` documents unavailability)
+- **Live production (`https://digital-library-x8wa.vercel.app`):**
+  - `/api/health` (`200`, `healthy`), `/api/chitti/health` (`200`, `backendReady: true`, `model: "Qwen/Qwen3-1.7B"`), `/api/subjects?university=JNTUGV` (`200`, 77 entries), `/api/syllabus?regulation=R23&university=JNTUGV&branch=CSE&year=1` (`200`), and unauthenticated `/api/chitti/documents` (`401`) verified.
+  - `live_chitti_test.dart` executed `General` mode streaming, `Digital Library` mode streaming, and `CancelToken` stream cancellation against Vercel/ZeroGPU before the 4th follow-up inference hit the shared free anonymous ZeroGPU quota (`429: Free Chitti GPU quota is busy or exhausted. Please try later.`); a subsequent live re-run hit the same `429` cooldown on request #1.
+- **Release APK:**
+  - `./tool/build_android_release.sh` built `build/app/outputs/flutter-apk/app-release.apk` (`79,703,669` bytes / `79.7 MB`).
+  - `aapt2 dump badging`: `package='com.digitallibrary.digital_library'`, `versionCode='1'`, `versionName='1.0.0'`, `compileSdkVersion='36'`, `android.permission.INTERNET`, label `'Digital Library'`.
+  - `apksigner verify --verbose --print-certs`: Verified v2 APK Signature Scheme with release keystore (`CN=Digital Library, OU=Mobile, O=Digital Library, L=Visakhapatnam, ST=AP, C=IN`).
 
-## Android build status
-- **Succeeded (debug APK):** `build/app/outputs/flutter-apk/app-debug.apk` (192 MB).
-- Note: `flutter doctor -v` still flags unaccepted Android licenses (left unaccepted per workspace rules so the user explicitly accepts legal terms).
+## Remaining blockers / honest limitations
+1. **No physical Android device attached (`adb devices -l` is empty):** Physical phone APK installation over mobile data and on-device `integration_test/catalog_journey_test.dart` must be run manually by installing `build/app/outputs/flutter-apk/app-release.apk`.
+2. **Supabase dashboard redirect allowlist & live test accounts:** `digitallibrary://auth/callback` email confirmation and password recovery deep links require configuring the redirect URL in the Supabase Auth dashboard and verifying with live test accounts.
+3. **Cloud Chitti document RAG & free ZeroGPU limits:** Private document uploads/chat (`/api/chitti/documents*`) return `503 backend_unavailable` on the cloud deployment unless `CHITTI_BACKEND_URL` points to a reachable `Chitti-AI` server, and anonymous General/Library AI requests share free ZeroGPU quotas (`429` cooldown when exhausted). Relative syllabus paths (`/semester-syllabus/...pdf`) in `syllabus_final.json` do not have static PDF files deployed in `Digital-Library/public` (1,255 Google Drive links are external HTTPS URLs).
 
-## iOS build status
-- **Succeeded (unsigned debug):** `build/ios/iphoneos/Runner.app` (Xcode 26.4.1, SwiftPM `PDFium.xcframework` cached & SHA-256 verified). Not signed for App Store or device distribution.
-
-## Live integration status
-- Live `Ollama (chitti:v0.1, all-minilm:22m)` ↔ `Chitti-AI` ↔ `Digital-Library` ↔ `Flutter` streaming (`general`, `library`), cancellation, and multi-format RAG/isolation (local SQLite + signed test tokens) verified.
-
-## Visual parity results
-- Verified 360/390/430 px home goldens and 390 px branches, login, and Chitti goldens with licensed `Roboto-Regular.ttf` and `MaterialIcons-Regular.otf` against `docs/references/production/` screenshots.
-
-## Known deviations
-- Same as documented in `docs/PARITY_TRACKER.md` (no sample `/subject-pdfs` entries, no inert `#` nav links, native Markdown in Chitti, lightweight native Chitti launcher instead of Three.js GLB canvas).
-
-## Active blockers
-1. **Dedicated Supabase test accounts not provided:** Live two-user Supabase authentication, email confirmation, password recovery deep link (`digitallibrary://auth/callback`), and Supabase Storage/pgvector RLS two-user checks cannot run without test credentials and dashboard redirect allowlist setup.
-2. **No physical Android/iOS device attached:** `adb devices -l` is empty; on-device `integration_test/catalog_journey_test.dart` and hardware profiling could not run.
-3. **Unaccepted Android licenses & unknown Flutter SDK channel:** Preserved untouched for user decision (`flutter doctor --android-licenses`, `flutter channel`).
-
-## Exact commands required to resume development
-```sh
-# 1. Verify Digital-Library gateway & build
-cd /Users/shivarajsingh/DigitalLibraryProject/Digital-Library
-node --experimental-vm-modules --test tests/chitti-auth.test.mjs
-npm run lint && npm run build
-
-# 2. Verify Chitti-AI (deterministic + live)
-cd /Users/shivarajsingh/DigitalLibraryProject/Chitti-AI
-uv run ruff check . && uv run ruff format --check . && uv run pytest
-uv run pytest -m live tests/integration/test_live.py tests/integration/test_live_auth.py -v -s
-
-# 3. Verify Digital-Library-Mobile
-cd /Users/shivarajsingh/DigitalLibraryProject/Digital-Library-Mobile
-flutter analyze --no-pub
-flutter test --concurrency=1 test/unit test/widget test/golden
-flutter test --dart-define=RUN_LIVE=true test/live/live_chitti_test.dart
-node tool/verify_live_gateway.cjs
-
-# 4. Run on a connected Android device
-adb reverse tcp:3000 tcp:3000
-flutter test integration_test/catalog_journey_test.dart --dart-define-from-file=config/development.local.json
-```
-
-## Next recommended action
-Connect a physical Android device via USB (accepting Android SDK licenses via `flutter doctor --android-licenses` if prompted), run `adb reverse tcp:3000 tcp:3000`, install `build/app/outputs/flutter-apk/app-debug.apk`, and execute two-user Supabase login/recovery/document-isolation verification using dedicated test accounts.
+## Android install instructions (manual physical device)
+- Copy `Digital-Library-Mobile/build/app/outputs/flutter-apk/app-release.apk` to the Android phone, or once plugged in over USB run `adb install -r build/app/outputs/flutter-apk/app-release.apk`.
+- Re-run live tests when ZeroGPU free quota resets: `flutter test --dart-define=RUN_LIVE=true --dart-define-from-file=config/production.local.json test/live/live_chitti_test.dart`.
