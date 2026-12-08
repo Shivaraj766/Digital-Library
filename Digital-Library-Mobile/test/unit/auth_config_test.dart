@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:digital_library/src/app/bootstrap.dart';
 import 'package:digital_library/src/core/authentication/validation.dart';
 import 'package:digital_library/src/core/config/app_config.dart';
 
@@ -68,6 +69,73 @@ void main() {
         supabaseUrl: 'https://project.supabase.co',
       ).validate(),
       throwsFormatException,
+    );
+  });
+  test('production rejects localhost, loopback, emulator, and private hosts', () {
+    for (final url in [
+      'https://localhost:3000',
+      'https://127.0.0.1:3000',
+      'https://10.0.2.2:3000',
+      'https://192.168.1.42:3000',
+      'https://10.1.2.3',
+      'https://172.16.0.5',
+      'https://macbook.local',
+      'http://127.0.0.1:3000',
+    ]) {
+      expect(
+        () => AppConfig(
+          apiUrl: url,
+          environment: 'production',
+          supabaseUrl: 'https://project.supabase.co',
+          supabaseKey: 'sb_publishable_public_key',
+        ).validate(),
+        throwsFormatException,
+      );
+      expect(
+        () => AppConfig(apiUrl: url).validate(release: true),
+        throwsFormatException,
+      );
+    }
+  });
+  test('production environment requires Supabase settings and accepts sb_publishable', () {
+    expect(
+      () => const AppConfig(
+        apiUrl: 'https://digital-library-x8wa.vercel.app',
+        environment: 'production',
+      ).validate(),
+      throwsFormatException,
+    );
+    expect(
+      () => const AppConfig(
+        apiUrl: 'https://digital-library-x8wa.vercel.app',
+        environment: 'production',
+        supabaseUrl: 'https://project.supabase.co',
+        supabaseKey: 'sb_secret_forbidden',
+      ).validate(),
+      throwsFormatException,
+    );
+    expect(
+      () => const AppConfig(
+        apiUrl: 'https://digital-library-x8wa.vercel.app',
+        environment: 'production',
+        supabaseUrl: 'https://project.supabase.co',
+        supabaseKey: 'sb_publishable_test_key',
+      ).validate(release: true),
+      returnsNormally,
+    );
+  });
+  test('startup diagnostic hides secrets and summarizes failure safely', () {
+    const cfg = AppConfig(
+      apiUrl: 'http://127.0.0.1:3000?secret=should_not_leak',
+      environment: 'production',
+      supabaseUrl: 'https://project.supabase.co',
+      supabaseKey: 'sb_publishable_super_secret_token',
+    );
+    expect(cfg.safeApiOrigin, 'http://127.0.0.1:3000');
+    expect(cfg.safeApiOrigin.contains('should_not_leak'), false);
+    expect(
+      safeStartupReason(const FormatException('Custom startup validation failure.')),
+      'Custom startup validation failure.',
     );
   });
 }

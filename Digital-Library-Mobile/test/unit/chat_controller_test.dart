@@ -214,4 +214,48 @@ void main() {
       isNot(initialConversation),
     );
   });
+  test(
+    'refresh stays quiet on 503 documents outage while reporting explicit refresh',
+    () async {
+      final repository = _UnavailableDocsChitti();
+      final container = ProviderContainer(
+        overrides: [
+          userProvider.overrideWithValue(fixtureUser('fixture-user-a')),
+          chittiRepositoryProvider.overrideWithValue(repository),
+        ],
+      );
+      addTearDown(container.dispose);
+      final controller = container.read(chatProvider.notifier);
+      await controller.refresh();
+      expect(container.read(chatProvider).online, true);
+      expect(container.read(chatProvider).documentsUnavailable, true);
+      expect(container.read(chatProvider).error, isNull);
+
+      await controller.refreshDocuments();
+      expect(container.read(chatProvider).error, contains('Digital Library'));
+    },
+  );
+}
+
+class _UnavailableDocsChitti extends FakeChitti {
+  @override
+  Future<Map<String, dynamic>> health() async => {'backendReady': true};
+
+  @override
+  Future<Map<String, dynamic>> documents() async {
+    final req = RequestOptions(path: '/api/chitti/documents');
+    throw DioException(
+      requestOptions: req,
+      response: Response(
+        requestOptions: req,
+        statusCode: 503,
+        data: {
+          'error': {
+            'code': 'backend_unavailable',
+            'message': 'Chitti AI backend is currently unreachable.',
+          },
+        },
+      ),
+    );
+  }
 }

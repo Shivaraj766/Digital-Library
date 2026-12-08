@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:digital_library/src/app/app.dart';
+import 'package:digital_library/src/app/bootstrap.dart';
 import 'package:digital_library/src/core/config/app_config.dart';
 import 'package:digital_library/src/features/chitti/application/chat_controller.dart';
 import 'package:digital_library/src/features/chitti/data/chitti_repository.dart';
@@ -229,5 +230,28 @@ void main() {
     await tester.tap(find.byTooltip('Send message'));
     await tester.pumpAndSettle();
     expect(find.text('Stub response'), findsOneWidget);
+  });
+  testWidgets('startup error screen renders non-secret diagnostics', (
+    tester,
+  ) async {
+    const sentinel = 'sb_publishable_DO_NOT_RENDER_IN_UI';
+    const cfg = AppConfig(
+      apiUrl: 'https://digital-library-x8wa.vercel.app',
+      environment: 'production',
+      supabaseUrl: 'https://project.supabase.co',
+      supabaseKey: sentinel,
+    );
+    await tester.pumpWidget(
+      const StartupErrorScreen(
+        config: cfg,
+        reason: 'Missing HTTPS production API origin.',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Digital Library could not start'), findsOneWidget);
+    expect(find.text('Missing HTTPS production API origin.'), findsOneWidget);
+    expect(find.text('https://digital-library-x8wa.vercel.app'), findsOneWidget);
+    expect(find.text('Configured'), findsOneWidget);
+    expect(find.textContaining(sentinel), findsNothing);
   });
 }
