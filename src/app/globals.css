@@ -1,0 +1,23 @@
+@import './base.css';
+@import '../components/Card.css';
+@import '../components/Navbar.css';
+@import '../components/assistant/ChittiRobo.css';
+@import '../components/assistant/ChatBot.css';
+@import './home.css';
+@import './branches/branches.css';
+@import './years/years.css';
+@import './semesters/semesters.css';
+@import './subjects/subjects.css';
+@import './units/units.css';
+@import './subjects/view-all-subjects.css';
+@import './subject-pdfs/materials.css';
+@import './not-found.css';
+
+.route-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #030712;
+  color: #22d3ee;
+  font: 1rem system-ui, sans-serif;
+}
