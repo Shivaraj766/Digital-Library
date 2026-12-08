@@ -1,0 +1,431 @@
+[
+  {
+    "path": "Digital-Library/src/app/auth/auth.css",
+    "media": [
+      "@media (max-width: 480px) "
+    ],
+    "colors": [
+      "#000",
+      "#000611",
+      "#00121d",
+      "#001b2b",
+      "#071826",
+      "#22d3ee",
+      "#527387",
+      "#67e8f9",
+      "#a7f3d0",
+      "#b6cad7",
+      "#e6f8ff",
+      "#fecaca",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Inter, sans-serif"
+    ],
+    "animations": []
+  },
+  {
+    "path": "Digital-Library/src/app/base.css",
+    "media": [],
+    "colors": [],
+    "fonts": [],
+    "animations": []
+  },
+  {
+    "path": "Digital-Library/src/app/branches/branches.css",
+    "media": [
+      "@media (max-width: 900px) ",
+      "@media (max-width: 600px) "
+    ],
+    "colors": [
+      "#000",
+      "#06b6d4",
+      "#06b6d422",
+      "#06b6d444",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee22",
+      "#22d3ee44",
+      "#2aafaf",
+      "#374151",
+      "#67e8f944",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "background 0.2s, border 0.2s",
+      "0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/globals.css",
+    "media": [],
+    "colors": [
+      "#030712",
+      "#22d3ee"
+    ],
+    "fonts": [],
+    "animations": []
+  },
+  {
+    "path": "Digital-Library/src/app/home.css",
+    "media": [
+      "@media (max-width: 1024px) ",
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) ",
+      "@media (prefers-reduced-motion: reduce) ",
+      "@media (prefers-contrast: high) "
+    ],
+    "colors": [
+      "#000",
+      "#000000",
+      "#000611",
+      "#001122",
+      "#22d3ee",
+      "#374151",
+      "#67e8f9",
+      "#9ca3af",
+      "#a5f3fc",
+      "#d1d5db",
+      "#fff",
+      "#ffffff"
+    ],
+    "fonts": [
+      "'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif"
+    ],
+    "animations": [
+      "float3D 8s ease-in-out infinite",
+      "float3D 12s ease-in-out infinite reverse",
+      "float3D 10s ease-in-out infinite",
+      "float3D 14s ease-in-out infinite reverse",
+      "float3D 9s ease-in-out infinite",
+      "float3D 11s ease-in-out infinite reverse",
+      "gridFloat 20s linear infinite",
+      "particleFloat 25s linear infinite",
+      "depthShift 18s ease-in-out infinite alternate",
+      "fadeInUp 0.8s ease-out",
+      "all 0.3s ease",
+      "gradientShift 4s ease-in-out infinite",
+      "all 0.3s ease",
+      "all 0.3s ease",
+      "fadeInRight 0.8s ease-out 0.2s both",
+      "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+      "left 0.5s ease",
+      "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+      "left 0.6s ease",
+      "pulse3D 2s infinite",
+      "all 0.3s ease",
+      "none",
+      "none"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/not-found.css",
+    "media": [],
+    "colors": [
+      "#0369a1",
+      "#0ea5e9",
+      "#64748b",
+      "#f3f4f6"
+    ],
+    "fonts": [],
+    "animations": [
+      "color 0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/semesters/semesters.css",
+    "media": [
+      "@media (max-width: 900px) "
+    ],
+    "colors": [
+      "#000",
+      "#06b6d4",
+      "#06b6d422",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee22",
+      "#22d3ee44",
+      "#374151",
+      "#67e8f944",
+      "#a5f3fc",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "background 0.2s, border 0.2s",
+      "0.2s",
+      "0.2s",
+      "background 0.2s, border 0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/subject-pdfs/materials.css",
+    "media": [
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) "
+    ],
+    "colors": [
+      "#000",
+      "#047857",
+      "#059669",
+      "#065f46",
+      "#06b6d4",
+      "#06b6d422",
+      "#06b6d444",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee44",
+      "#374151",
+      "#67e8f944",
+      "#94a3b8",
+      "#d1d5db",
+      "#e2e8f0",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "all 0.2s",
+      "all 0.2s",
+      "all 0.3s ease",
+      "all 0.3s ease",
+      "transform 0.3s ease",
+      "all 0.2s ease"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/subjects.css",
+    "media": [
+      "@media (max-width: 900px) ",
+      "@media (max-width: 600px) "
+    ],
+    "colors": [
+      "#000",
+      "#06b6d4",
+      "#06b6d422",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee22",
+      "#22d3ee44",
+      "#374151",
+      "#67e8f944",
+      "#a5f3fc",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "background 0.2s, border 0.2s",
+      "0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/view-all-subjects.css",
+    "media": [
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) "
+    ],
+    "colors": [
+      "#06b6d4",
+      "#38bdf8",
+      "#94a3b8",
+      "#e2e8f0",
+      "#ef4444"
+    ],
+    "fonts": [],
+    "animations": [
+      "fadeIn 0.3s ease-out",
+      "slideUp 0.4s ease-out",
+      "all 0.2s ease",
+      "all 0.3s ease",
+      "all 0.3s ease",
+      "slideInFromLeft 0.5s ease-out forwards",
+      "transform 0.3s ease",
+      "all 0.3s ease"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/units/units.css",
+    "media": [
+      "@media (max-width: 1200px) ",
+      "@media (max-width: 900px) ",
+      "@media (max-width: 600px) ",
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) "
+    ],
+    "colors": [
+      "#000",
+      "#06b6d4",
+      "#06b6d422",
+      "#0891b2",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee22",
+      "#22d3ee44",
+      "#374151",
+      "#667eea",
+      "#67e8f944",
+      "#764ba2",
+      "#a5f3fc",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "background 0.2s, border 0.2s",
+      "0.2s",
+      "all 0.3s ease",
+      "all 0.3s ease"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/app/years/years.css",
+    "media": [
+      "@media (max-width: 900px) ",
+      "@media (max-width: 600px) "
+    ],
+    "colors": [
+      "#000",
+      "#06b6d4",
+      "#06b6d422",
+      "#111827",
+      "#22d3ee",
+      "#22d3ee22",
+      "#22d3ee44",
+      "#374151",
+      "#67e8f944",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [
+      "'Segoe UI', Arial, sans-serif"
+    ],
+    "animations": [
+      "pulse 2s infinite alternate",
+      "background 0.2s, border 0.2s",
+      "0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/components/Card.css",
+    "media": [],
+    "colors": [
+      "#6366f1"
+    ],
+    "fonts": [],
+    "animations": [
+      "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+      "opacity 0.3s ease"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/components/Navbar.css",
+    "media": [
+      "@media (max-width: 768px) ",
+      "@media (max-width: 768px) "
+    ],
+    "colors": [
+      "#06b6d4",
+      "#1f9cb3",
+      "#22d3ee",
+      "#d1d5db",
+      "#fff"
+    ],
+    "fonts": [],
+    "animations": [
+      "color 0.2s",
+      "color 0.2s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChatBot.css",
+    "media": [
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) ",
+      "@media (max-width: 320px) ",
+      "@media (max-width: 768px) ",
+      "@media (max-width: 480px) ",
+      "@media (max-height: 600px) ",
+      "@media (max-height: 500px) "
+    ],
+    "colors": [
+      "#00bcd4",
+      "#00e5ff",
+      "#0a0f1c",
+      "#0c0c0c",
+      "#16213e",
+      "#1a1a2e",
+      "#34d399",
+      "#94a3b8",
+      "#cbd5e1",
+      "#cffafe",
+      "#e0f7fa",
+      "#e2e8f0",
+      "#ef4444",
+      "#f44336",
+      "#f59e0b",
+      "#f87171",
+      "#fecaca",
+      "#ffffff"
+    ],
+    "fonts": [],
+    "animations": [
+      "fadeIn 0.3s ease-out",
+      "all 0.3s ease !important",
+      "floatGently 3s ease-in-out infinite !important",
+      "floatGently 3s ease-in-out infinite !important",
+      "none !important",
+      "none !important",
+      "slideUp 0.4s ease-out",
+      "slideOut 0.3s ease-out",
+      "headerGlow 3s ease-in-out infinite",
+      "pulse 2s infinite",
+      "blink 2s infinite",
+      "all 0.2s ease",
+      "messageSlide 0.3s ease-out",
+      "typing 1.4s infinite ease-in-out",
+      "all 0.3s ease",
+      "all 0.3s ease",
+      "chittiSpin 1s linear infinite",
+      "inline-size 0.3s",
+      "inline-size 0.3s"
+    ]
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChittiRobo.css",
+    "media": [
+      "@media (max-width: 600px) "
+    ],
+    "colors": [
+      "#000000",
+      "#00bcd4",
+      "#00ffff",
+      "#181c24",
+      "#38bdf8",
+      "#fff"
+    ],
+    "fonts": [],
+    "animations": [
+      "all 0.3s ease",
+      "pulse-text 2s infinite",
+      "textRotate 8s infinite linear"
+    ]
+  }
+]
