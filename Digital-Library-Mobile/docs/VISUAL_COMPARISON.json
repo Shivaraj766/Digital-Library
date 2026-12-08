@@ -1,0 +1,41 @@
+[
+  {
+    "width": 360,
+    "website_full_size": [
+      392,
+      1236
+    ],
+    "native_size": [
+      360,
+      844
+    ],
+    "mean_absolute_rgb_difference_0_to_255": 27.347035720554675,
+    "comparison": "top-left 844px viewport; browser overflow cropped; fonts and native safe-area/layout adaptations differ; not a parity score"
+  },
+  {
+    "width": 390,
+    "website_full_size": [
+      422,
+      1218
+    ],
+    "native_size": [
+      390,
+      844
+    ],
+    "mean_absolute_rgb_difference_0_to_255": 28.546724996961967,
+    "comparison": "top-left 844px viewport; browser overflow cropped; fonts and native safe-area/layout adaptations differ; not a parity score"
+  },
+  {
+    "width": 430,
+    "website_full_size": [
+      462,
+      1218
+    ],
+    "native_size": [
+      430,
+      844
+    ],
+    "mean_absolute_rgb_difference_0_to_255": 26.779474815386312,
+    "comparison": "top-left 844px viewport; browser overflow cropped; fonts and native safe-area/layout adaptations differ; not a parity score"
+  }
+]

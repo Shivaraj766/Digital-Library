@@ -1,0 +1,22 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins*
+.env*
+config/*.local.json
+docs/references/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+.DS_Store
+
+.idea/
+*.iml
+
+# Local deployment settings; commit only config/*.example.json.
+/config.json

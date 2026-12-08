@@ -1,0 +1,402 @@
+[
+  {
+    "path": "Digital-Library/AGENTS.md",
+    "bytes": 679,
+    "sha256": "063098f6cb31bb44c6f8fbea25b3876de7ee1e5f7d00a50dbab506f6415eb7f0"
+  },
+  {
+    "path": "Digital-Library/README.md",
+    "bytes": 5666,
+    "sha256": "43f23140986140e00c2320155dc6e7fc52fcd40d5aca6ef2d0c8676205d7251a"
+  },
+  {
+    "path": "Digital-Library/eslint.config.js",
+    "bytes": 553,
+    "sha256": "75dd829a635610e1a6c5d97a15d8a5695ec0cab4c322b1f509cf927815db3cd4"
+  },
+  {
+    "path": "Digital-Library/jsconfig.json",
+    "bytes": 97,
+    "sha256": "6dfda1ddf53329b2f1da5cc7e81740c654082fd2921177549754fb688b306d68"
+  },
+  {
+    "path": "Digital-Library/package-lock.json",
+    "bytes": 241631,
+    "sha256": "c3459b7e5bf5cce86f5b8f1437153212a26a16b4ab5dbba98c9ed37dfdde1281"
+  },
+  {
+    "path": "Digital-Library/package.json",
+    "bytes": 697,
+    "sha256": "802060edc33874264e6406ca82c1f9cfd83dcf9dc10108aa16601d5a241936fd"
+  },
+  {
+    "path": "Digital-Library/public/chitti-auth-check.html",
+    "bytes": 5589,
+    "sha256": "c0446dbdead62adde0066207defa6eecca6e6cac6d48dbe286a611af9766d2bd"
+  },
+  {
+    "path": "Digital-Library/public/syllabus.json",
+    "bytes": 537720,
+    "sha256": "36f716662f936cb55ea3b1757157add7d305ffbafebfc928aea02dc80be7e68b"
+  },
+  {
+    "path": "Digital-Library/public/syllabus_final.json",
+    "bytes": 1031137,
+    "sha256": "a72a903ccb9d645d18a54997522f66a18c791f3c09bfbd7c423933e7a3c94725"
+  },
+  {
+    "path": "Digital-Library/public/universityIcon.svg",
+    "bytes": 6488,
+    "sha256": "e53b13f6a31735cedde53fa556ed63a776cf9a2fff9c21d561d02faf9f8ab843"
+  },
+  {
+    "path": "Digital-Library/src/app/UniversitySelector.jsx",
+    "bytes": 3389,
+    "sha256": "20c7db91bade3d716b22db1cf8f2b5045f428477f5a109d5d2808ef036c84f4e"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/chat/route.js",
+    "bytes": 1700,
+    "sha256": "449a044e43ea3223357489c1af357f36d72086fcdd187618d8f011cf7b21f6e9"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/chat/stream/route.js",
+    "bytes": 2103,
+    "sha256": "7e6fe32a7174ecc485c8c8a84307b7f6f7de272feb9cf24feed5277b7f1d0cde"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/documents/[id]/route.js",
+    "bytes": 1633,
+    "sha256": "4be8819d79aef0dc024f7f83556f310490bf2786f05b39188cd85ba2ac0f863f"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/documents/route.js",
+    "bytes": 783,
+    "sha256": "33d61c7316c5763ab570e4dd1de7397289eeff3a17b241416939b84a6cdd69ad"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/documents/search/route.js",
+    "bytes": 1082,
+    "sha256": "32e5ac239ebbc2b7578ae92ae44547b823fe4378c1dabf681a2bf77e6dae3393"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/documents/upload/route.js",
+    "bytes": 1537,
+    "sha256": "b2c7f85ce4c432814f060a85c747fe49fdb7e881157feec2dab92ae54d1772dd"
+  },
+  {
+    "path": "Digital-Library/src/app/api/chitti/health/route.js",
+    "bytes": 1186,
+    "sha256": "80d5bc8db1d32e6f43a2d671c7e434563e73549e47ed915c726243b44de9f06d"
+  },
+  {
+    "path": "Digital-Library/src/app/api/health/route.js",
+    "bytes": 599,
+    "sha256": "fc7552fd2b1186ea8085e4facf467d23c85ad94c986f7f8452ae2459056f4fa1"
+  },
+  {
+    "path": "Digital-Library/src/app/api/syllabus/route.js",
+    "bytes": 3188,
+    "sha256": "b14076ac890fa45d61e685c806bc9fb153c986129b5203cdcc3a27b372160f7e"
+  },
+  {
+    "path": "Digital-Library/src/app/auth/AuthForm.jsx",
+    "bytes": 2262,
+    "sha256": "18ecf167d869338e69c17766114dc485c7a4f7b7ecc85293890938cb4610359c"
+  },
+  {
+    "path": "Digital-Library/src/app/auth/actions.js",
+    "bytes": 5746,
+    "sha256": "d4935a8771c2569a6e7f21162a0cdf87c63872cc6c26d0f05658436db56946aa"
+  },
+  {
+    "path": "Digital-Library/src/app/auth/auth.css",
+    "bytes": 1737,
+    "sha256": "7d7b09337b29975267745cda3d9352e1d7460d0997f56ebbf445d6729dd1bfca"
+  },
+  {
+    "path": "Digital-Library/src/app/auth/confirm/route.js",
+    "bytes": 2068,
+    "sha256": "0edcb13c3235f7e9fef59eff605736c65ea0f3b3b564adb578283aa91e577997"
+  },
+  {
+    "path": "Digital-Library/src/app/auth/signout/actions.js",
+    "bytes": 473,
+    "sha256": "d4ddc0a894dcfcfd12e0f1798c010fe1f49d71f302c5288dcc0d73514aced559"
+  },
+  {
+    "path": "Digital-Library/src/app/base.css",
+    "bytes": 64,
+    "sha256": "ea06b0c8900af5d0edd6ca03bcb655a878140b2145af3e83e0feb72290a38298"
+  },
+  {
+    "path": "Digital-Library/src/app/branches/BranchPage.jsx",
+    "bytes": 2281,
+    "sha256": "2e6da161e420e34971b05f38cbe41c838fc51b6f5c4c4597d0dc427424c45244"
+  },
+  {
+    "path": "Digital-Library/src/app/branches/branches.css",
+    "bytes": 3044,
+    "sha256": "18c22b129b060ee9309d9890925e0f818775637e750f36d87418e91b355bb38b"
+  },
+  {
+    "path": "Digital-Library/src/app/branches/page.jsx",
+    "bytes": 231,
+    "sha256": "fde47c2ff2e433b71b865914b9a121d6ed3a87e6722e44029afb16d6ef8efd92"
+  },
+  {
+    "path": "Digital-Library/src/app/forgot-password/page.jsx",
+    "bytes": 567,
+    "sha256": "23db93c6738bcd27f2754970787763443de96e229c4311135fc8544d442c38ed"
+  },
+  {
+    "path": "Digital-Library/src/app/globals.css",
+    "bytes": 645,
+    "sha256": "0afdb794be369e19b766aa16b2c3771fba68b60034b8d12d1cc084cbaef3b9c0"
+  },
+  {
+    "path": "Digital-Library/src/app/home.css",
+    "bytes": 20609,
+    "sha256": "513f01a2032312f5c5e93e7fc41416d83759261fac6bafe43aa5ac3534b5b880"
+  },
+  {
+    "path": "Digital-Library/src/app/layout.jsx",
+    "bytes": 327,
+    "sha256": "4d1f94efbedfc3ab1468047c95afa753d1421d5b2423829f63c44aa684c82cb2"
+  },
+  {
+    "path": "Digital-Library/src/app/login/page.jsx",
+    "bytes": 623,
+    "sha256": "d520381b935bbd54a5645feb7d7faba97bcc12ee1c41f72189469b971b52a974"
+  },
+  {
+    "path": "Digital-Library/src/app/not-found.css",
+    "bytes": 513,
+    "sha256": "9a1a39f1b047d5a701f99036b16e53d333f5b8be27dbb18c7cd02990adee15ca"
+  },
+  {
+    "path": "Digital-Library/src/app/not-found.jsx",
+    "bytes": 372,
+    "sha256": "ffcd00508627859f4c48b52e87d9ce82a0762656c40ebb6a45992c32518b47ce"
+  },
+  {
+    "path": "Digital-Library/src/app/page.jsx",
+    "bytes": 2363,
+    "sha256": "70c84185308caf077e90167c81d37d025769fc2c8b54b6d81b8a336d4a1bc0e1"
+  },
+  {
+    "path": "Digital-Library/src/app/reset-password/page.jsx",
+    "bytes": 843,
+    "sha256": "8318edd56a6989aa2c8b0962d401b2b93da4cf97aac2eaa6320f8e542226a06f"
+  },
+  {
+    "path": "Digital-Library/src/app/route-loading.jsx",
+    "bytes": 131,
+    "sha256": "8400f89b151dbb4571d1a2a5d0970b01b4af7555bd7bc4861e1e97e081099e90"
+  },
+  {
+    "path": "Digital-Library/src/app/semesters/SemesterPage.jsx",
+    "bytes": 7891,
+    "sha256": "a63a33c4d9b25c1b989fd564b52b2354123b8b6e73b6513bfed3b611c0fb7bba"
+  },
+  {
+    "path": "Digital-Library/src/app/semesters/page.jsx",
+    "bytes": 237,
+    "sha256": "d82475f8b01847ce37a5a117c0f3378f07123c9850029124b1ba323016b119b3"
+  },
+  {
+    "path": "Digital-Library/src/app/semesters/semesters.css",
+    "bytes": 4372,
+    "sha256": "ea06c3b37b84c3b1e3696e8c4b718e56e0048f0825d5f37701a34b2556373d62"
+  },
+  {
+    "path": "Digital-Library/src/app/signup/page.jsx",
+    "bytes": 477,
+    "sha256": "c215b1afbe693bfc3f500164865e60f503a8edde23584da0430892ac274148aa"
+  },
+  {
+    "path": "Digital-Library/src/app/subject-pdfs/SubjectPDFs.jsx",
+    "bytes": 4187,
+    "sha256": "076f3902c484376ec5c4b46c484aaac408d48c996da2964c2749663a0f92d013"
+  },
+  {
+    "path": "Digital-Library/src/app/subject-pdfs/materials.css",
+    "bytes": 4909,
+    "sha256": "8d73583c63f34bc98dff7c800a1169f1d935f3507aba9f9ade3df1ed481559bd"
+  },
+  {
+    "path": "Digital-Library/src/app/subject-pdfs/page.jsx",
+    "bytes": 1180,
+    "sha256": "296f3de8db3ea0917c3a18e54770973fc076890a59af5e3ee4db2f37a50cd2ab"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/SubjectPage.jsx",
+    "bytes": 4789,
+    "sha256": "2bca100dc3a9c2e447e6d4933b082241dced2b67cbd13c2f33957930a9db5404"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/ViewAllSubjects.jsx",
+    "bytes": 3924,
+    "sha256": "f4159d5ec0bd160e7c60ed5de4724199a3f3b8df9ad4f124fbc8d9f6c7caca30"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/all_subjects_data.json",
+    "bytes": 31580,
+    "sha256": "18a06cd2141c57bfa6ca522b986fc9acc7e7160f61439a393e7023bc3872199c"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/page.jsx",
+    "bytes": 234,
+    "sha256": "564e0744b5416396c5a82e8850631398d915d1aae2eefca1df54025f0a57958d"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/subjects.css",
+    "bytes": 3061,
+    "sha256": "08aadd8a3956f1304b313719bd30e03a8123c5dac79f470effcb3f19fae7de3f"
+  },
+  {
+    "path": "Digital-Library/src/app/subjects/view-all-subjects.css",
+    "bytes": 6724,
+    "sha256": "eac4b6a984c56c6a5fc6937d0977a98bf7ef637bc1816f3745918bbc5a12050e"
+  },
+  {
+    "path": "Digital-Library/src/app/units/UnitPage.jsx",
+    "bytes": 6642,
+    "sha256": "6787904862fc9902fa45fa79d3e2e8401f1a62f5764eaccf5cfb5f54680c5166"
+  },
+  {
+    "path": "Digital-Library/src/app/units/page.jsx",
+    "bytes": 225,
+    "sha256": "eaec3a85ba42569be44dd49815bbe2293347e3e65c6d93c4b333e15ed9eda5c5"
+  },
+  {
+    "path": "Digital-Library/src/app/units/units.css",
+    "bytes": 5102,
+    "sha256": "6224c3b33358b8cbc32e6218f3a9220d6ff615b43a07c78be12471219478150f"
+  },
+  {
+    "path": "Digital-Library/src/app/years/YearPage.jsx",
+    "bytes": 2270,
+    "sha256": "fad0a9c8c7f5002c91412bdf133c46796cc9b38025bc3492c1f7658dec6eab27"
+  },
+  {
+    "path": "Digital-Library/src/app/years/page.jsx",
+    "bytes": 225,
+    "sha256": "ff7e032fc8b4cdfa052f6874828e4c4332481d887fb74ef920ff8e6898a00519"
+  },
+  {
+    "path": "Digital-Library/src/app/years/years.css",
+    "bytes": 2743,
+    "sha256": "f900f055c05b4949c703504d4e535d7aacad49750aa9199da3129272c104b42f"
+  },
+  {
+    "path": "Digital-Library/src/components/Card.css",
+    "bytes": 904,
+    "sha256": "a9d6d9601655cb4ea627965e6a34c3516aa2d94f3b4c11aff3e63a9b76c6b97f"
+  },
+  {
+    "path": "Digital-Library/src/components/Card.jsx",
+    "bytes": 226,
+    "sha256": "abb9ab487f12145b1eff57270d81a06ccc8acea613d06a2037f25aecbcb86b01"
+  },
+  {
+    "path": "Digital-Library/src/components/DecorativeBackground.jsx",
+    "bytes": 287,
+    "sha256": "8480c0694e441fd282d07228deb9b0195e256207ded8507149f49922fe2b2a87"
+  },
+  {
+    "path": "Digital-Library/src/components/LibraryPageHeader.jsx",
+    "bytes": 571,
+    "sha256": "8052203c4ff4b564bd5006275fbe5b024a1b9d37b59d740606bfdd282f1817a0"
+  },
+  {
+    "path": "Digital-Library/src/components/Navbar.css",
+    "bytes": 1959,
+    "sha256": "6fb37dd6df144ab4d3c53aef820b5f6a138eb1744ac1735e51f4c8570f068b72"
+  },
+  {
+    "path": "Digital-Library/src/components/Navbar.jsx",
+    "bytes": 1579,
+    "sha256": "23c4f743011e8b75e9478099cfe82924751d1d89120d4e271f4e6d433fb5994d"
+  },
+  {
+    "path": "Digital-Library/src/components/SharedErrorBoundary.jsx",
+    "bytes": 2845,
+    "sha256": "7d139ed46edf7db5a0e6a630b3c339899b78299d9786f13408a704a44528ff38"
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChatBot.css",
+    "bytes": 22810,
+    "sha256": "7c500d29063cca8b5927e30f250d4ea71a633b637f60e06f8bcdd89316b5c57d"
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChatBot.jsx",
+    "bytes": 37745,
+    "sha256": "b15122b22033d376c87e6087f30d109d669006062702909fb6daf96efba30b1e"
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChittiRobo.css",
+    "bytes": 5234,
+    "sha256": "34066f8828e754550f0564522cf4e05ec6394f296460c30ad458a323e31e2be3"
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/ChittiRobo.jsx",
+    "bytes": 2268,
+    "sha256": "0cf1c49aa2ce1b0cefd9426bebe12b139ab0925451f41abcf73cde8c1347448a"
+  },
+  {
+    "path": "Digital-Library/src/components/assistant/LazyChittiRobo.jsx",
+    "bytes": 260,
+    "sha256": "6c727ebbf31b09a397f410f26fe1581226b3298d27fe5df7d7ee54a384fcf207"
+  },
+  {
+    "path": "Digital-Library/src/components/icons/UniversityIcon.jsx",
+    "bytes": 2623,
+    "sha256": "67bbb7cfd1b09ffb3c6b4ba765f96b29deec10e49c9933e58ae99b7f448b029f"
+  },
+  {
+    "path": "Digital-Library/src/lib/api.js",
+    "bytes": 3216,
+    "sha256": "454131b2904c29718779b69c4309b7d11f9487d7d2b4f6d3325852e0a7c665b7"
+  },
+  {
+    "path": "Digital-Library/src/lib/auth/redirect.js",
+    "bytes": 865,
+    "sha256": "3fd187d4ac9de7a9132825a0fd2728937a8e82f16ed1fbf4ab97d1b6d055b748"
+  },
+  {
+    "path": "Digital-Library/src/lib/chitti/server.js",
+    "bytes": 4396,
+    "sha256": "0fdf03cd3bcab3285cf03ecfb7fc42a89714dec4abb9dc4771674867fa8276a8"
+  },
+  {
+    "path": "Digital-Library/src/lib/navigation.js",
+    "bytes": 634,
+    "sha256": "f36ba3ae75cbd5d9117f5dae5c5896dd472259a945af75f25f8fdcf64d0c76c2"
+  },
+  {
+    "path": "Digital-Library/src/lib/supabase/config.js",
+    "bytes": 180,
+    "sha256": "29ae6f11dae3410412783c5e9878168cdccf53bd00f42050a680845442b1cab3"
+  },
+  {
+    "path": "Digital-Library/src/lib/supabase/server.js",
+    "bytes": 1016,
+    "sha256": "04475111006211814e35a29542b1e33b06f089c273e917041dfe0a3c1fb2b75a"
+  },
+  {
+    "path": "Digital-Library/src/lib/syllabus-store.js",
+    "bytes": 7216,
+    "sha256": "457f61b431a74fddaad62258e743bb5fc376a721c1984553c51b24e9ca97a376"
+  },
+  {
+    "path": "Digital-Library/src/proxy.js",
+    "bytes": 1597,
+    "sha256": "9dfcfcfdefaafcd6793250cd0237d99c777f6ddc9d5efe1d19fa417114dc59f5"
+  },
+  {
+    "path": "Digital-Library/tests/chitti-browser-auth.html",
+    "bytes": 5589,
+    "sha256": "c0446dbdead62adde0066207defa6eecca6e6cac6d48dbe286a611af9766d2bd"
+  }
+]
