@@ -39,7 +39,7 @@
   align-items: center !important;
   justify-content: center !important;
   z-index: 2147483647 !important; /* Maximum z-index value */
-  box-shadow: 
+  box-shadow:
     0 4px 20px rgba(0, 188, 212, 0.4),
     0 0 30px rgba(0, 188, 212, 0.3) !important;
   transition: all 0.3s ease !important;
@@ -68,7 +68,7 @@
 
 .chatbot-floating-btn:hover {
   transform: scale(1.1);
-  box-shadow: 
+  box-shadow:
     0 6px 25px rgba(0, 188, 212, 0.6),
     0 0 40px rgba(0, 188, 212, 0.5);
   background: linear-gradient(135deg, #00e5ff, #00bcd4);
@@ -142,7 +142,7 @@
 /* Universal overrides - Apply to ALL possible selectors */
 html .chatbot-floating-btn,
 body .chatbot-floating-btn,
-#root .chatbot-floating-btn,
+body .chatbot-floating-btn,
 * .chatbot-floating-btn,
 div .chatbot-floating-btn,
 main .chatbot-floating-btn,
@@ -181,17 +181,18 @@ article .chatbot-floating-btn,
 
 /* Chatbot Container */
 .chatbot-container {
+  position: relative;
   background: linear-gradient(135deg, #0a0f1c 0%, #1a1a2e 50%, #16213e 100%);
   border: 2px solid #0c0c0c;
   border-radius: 20px;
   width: 100%;
-  max-width: 450px;
-  height: 80vh;
-  max-height: 600px;
+  max-width: 680px;
+  height: 85vh;
+  max-height: 760px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 
+  box-shadow:
     0 25px 50px -12px rgba(0, 0, 0, 0.9),
     0 0 30px rgba(0, 188, 212, 0.3),
     inset 0 1px 0 rgba(0, 188, 212, 0.2);
@@ -593,7 +594,7 @@ article .chatbot-floating-btn,
   .chatbot-overlay {
     padding: 0.5rem;
   }
-  
+
   .chatbot-container {
     max-width: 100%;
     width: 100%;
@@ -601,15 +602,15 @@ article .chatbot-floating-btn,
     max-height: 85vh;
     border-radius: 15px;
   }
-  
+
   .chatbot-header {
     padding: 0.75rem 1rem;
   }
-  
+
   .bot-info h3 {
     font-size: 1rem;
   }
-  
+
   .message-content {
     max-width: 85%;
   }
@@ -633,11 +634,11 @@ article .chatbot-floating-btn,
     max-height: 90vh;
     border-radius: 10px;
   }
-  
+
   .bot-info h3 {
     font-size: 0.9rem;
   }
-  
+
   .message-text {
     font-size: 0.85rem;
     padding: 0.6rem 0.8rem;
@@ -677,12 +678,506 @@ article .chatbot-floating-btn,
     height: 98vh;
     max-height: 98vh;
   }
-  
+
   .chatbot-header {
     padding: 0.5rem 1rem;
   }
-  
+
   .chatbot-input {
     padding: 0.5rem 1rem;
   }
+}
+
+/* Phase 2: Document Intelligence UI */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.chatbot-container :where(button, a, input, textarea):focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+
+.bot-status.offline::before {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+
+.docs-toggle-btn {
+  gap: 0.35rem;
+  min-block-size: 32px;
+  min-inline-size: 32px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.docs-toggle-btn.active {
+  background: rgba(0, 188, 212, 0.28);
+  border-color: #00e5ff;
+  color: #e0f7fa;
+}
+
+.docs-count {
+  font-weight: 600;
+}
+
+/* Mode Tablist */
+.chatbot-mode-bar {
+  background: rgba(10, 15, 28, 0.9);
+  border-bottom: 1px solid rgba(0, 188, 212, 0.25);
+  padding: 0 1rem;
+}
+
+.chatbot-tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+}
+
+.chatbot-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  min-block-size: 36px;
+}
+
+.chatbot-tab:hover {
+  color: #e0f7fa;
+}
+
+.chatbot-tab[aria-selected="true"] {
+  color: #00e5ff;
+}
+
+.chatbot-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid #00e5ff;
+}
+
+/* Dropzone overlay */
+.chatbot-dropzone-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(10, 15, 28, 0.92);
+  border: 2px dashed #00e5ff;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #00e5ff;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Banners */
+.chatbot-error-banner,
+.chatbot-auth-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.8rem;
+}
+
+.chatbot-error-banner {
+  background: rgba(239, 68, 68, 0.16);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+}
+
+.banner-dismiss {
+  background: transparent;
+  border: none;
+  color: #fecaca;
+  cursor: pointer;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatbot-auth-notice {
+  background: rgba(0, 188, 212, 0.12);
+  border-bottom: 1px solid rgba(0, 188, 212, 0.3);
+  color: #cffafe;
+}
+
+.auth-cta-link {
+  background: linear-gradient(135deg, #00bcd4, #00e5ff);
+  color: #0a0f1c;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Document Drawer */
+.chatbot-doc-drawer {
+  background: rgba(10, 15, 28, 0.96);
+  border-bottom: 1px solid rgba(0, 188, 212, 0.35);
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+}
+
+.doc-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #00e5ff;
+  margin-bottom: 0.5rem;
+}
+
+.doc-upload-inline-btn {
+  background: rgba(0, 188, 212, 0.15);
+  border: 1px solid rgba(0, 188, 212, 0.45);
+  color: #e0f7fa;
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  min-block-size: 26px;
+}
+
+.doc-drawer-empty {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  margin: 0.4rem 0;
+}
+
+.doc-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.doc-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(26, 26, 46, 0.85);
+  border: 1px solid rgba(0, 188, 212, 0.2);
+  border-radius: 10px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.doc-select-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  color: #e0f7fa;
+}
+
+.doc-select-label input {
+  accent-color: #00e5ff;
+}
+
+.doc-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-item-meta {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.doc-delete-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-delete-btn:hover {
+  color: #f87171;
+}
+
+.doc-confirm-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.doc-confirm-yes,
+.doc-confirm-no {
+  font-size: 0.72rem;
+  border-radius: 6px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.doc-confirm-yes {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.doc-confirm-no {
+  background: rgba(148, 163, 184, 0.15);
+  color: #e2e8f0;
+}
+
+/* Message white-space preservation & error state */
+.message-text {
+  white-space: pre-wrap;
+}
+
+.message.bot .message-text.error {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.inline-typing {
+  padding: 0.25rem 0.15rem;
+  background: none;
+  border: none;
+}
+
+/* Citations */
+.message-citations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+.citation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.citation-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(0, 188, 212, 0.12);
+  border: 1px solid rgba(0, 188, 212, 0.35);
+  color: #cffafe;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.74rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.citation-pill:hover {
+  background: rgba(0, 188, 212, 0.22);
+  border-color: #00e5ff;
+}
+
+.citation-tag {
+  color: #00e5ff;
+  font-weight: 700;
+}
+
+.citation-doc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+.citation-loc {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.citation-excerpt-card {
+  background: rgba(10, 15, 28, 0.9);
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.citation-excerpt-header {
+  color: #00e5ff;
+  margin-bottom: 0.25rem;
+}
+
+.citation-excerpt-text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Attachments & native <progress> */
+.chatbot-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: rgba(10, 15, 28, 0.9);
+  border-top: 1px solid rgba(0, 188, 212, 0.2);
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.attachment-chip,
+.attachment-progress-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: rgba(26, 26, 46, 0.95);
+  border: 1px solid rgba(0, 188, 212, 0.35);
+  border-radius: 10px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.75rem;
+  color: #e0f7fa;
+  max-width: 240px;
+}
+
+.attachment-chip.failed {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.attachment-chip-main,
+.attachment-chip-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
+.attachment-badge,
+.attachment-pct {
+  color: #00e5ff;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.attachment-remove-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attachment-remove-btn:hover {
+  color: #f87171;
+}
+
+.status-ready-icon {
+  color: #34d399;
+}
+
+.status-failed-icon {
+  color: #f87171;
+}
+
+.spin {
+  animation: chittiSpin 1s linear infinite;
+}
+
+@keyframes chittiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Native <progress> styling per Modern Web Guidance */
+.chitti-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 4px;
+  border-radius: 1e5px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.chitti-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.chitti-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #00bcd4, #00e5ff);
+  border-radius: 1e5px;
+  transition: inline-size 0.3s;
+}
+
+.chitti-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #00bcd4, #00e5ff);
+  border-radius: 1e5px;
+  transition: inline-size 0.3s;
+}
+
+.attach-btn {
+  background: rgba(0, 188, 212, 0.12);
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00e5ff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.attach-btn:hover {
+  background: rgba(0, 188, 212, 0.25);
+}
+
+.send-btn.stop-btn {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
 }
