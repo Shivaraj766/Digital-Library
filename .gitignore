@@ -1,0 +1,55 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.secrets/
+credentials*.json
+
+# Python and developer caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+*.log
+
+# Academic inputs and generated datasets; keep only empty directory markers
+data/**
+!data/raw/
+!data/raw/pdfs/
+!data/raw/syllabus/
+!data/processed/
+!data/manifests/
+!data/**/.gitkeep
+*.pdf
+*.jsonl
+*.parquet
+*.arrow
+
+# Downloaded weights and training artifacts
+models/
+weights/
+checkpoints/
+runs/
+wandb/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+
+# uv.lock is intentionally not ignored; commit it with the project.
