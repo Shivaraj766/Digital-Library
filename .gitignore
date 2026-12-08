@@ -12,14 +12,8 @@ build/
 out/
 
 # Environment files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Vite
-.vite/
+.env*
+!.env.example
 
 # Cache and logs
 .cache/
@@ -41,7 +35,7 @@ Thumbs.db
 # Vercel
 .vercel
 
-# React specific
+# Lint cache
 .eslintcache
 
 # Coverage reports
