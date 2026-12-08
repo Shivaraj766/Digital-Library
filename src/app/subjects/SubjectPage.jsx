@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import Card from '../../Components/Card';
-import { BookOpen } from 'lucide-react';
-import { API_ENDPOINTS } from '../../config/api';
-import './index.css';
+'use client';
+import DecorativeBackground from '@/components/DecorativeBackground';
+import LibraryPageHeader from '@/components/LibraryPageHeader';
+
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from '@/lib/navigation';
+import Card from '@/components/Card';
+import { apiService } from '@/lib/api';
 
 const Subjects = () => {
   const navigate = useNavigate();
@@ -17,7 +19,6 @@ const Subjects = () => {
   const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // 🔄 Update state from query params AND fetch data after state is set
   useEffect(() => {
     const params = new URLSearchParams(location.search);
 
@@ -33,38 +34,44 @@ const Subjects = () => {
     setYear(yr);
     setSemester(sem);
 
-    // ✅ Only fetch if all params are valid
-    if (reg && uni && br && yr && sem) {
-      fetchSubjects(reg, uni, br, yr, sem);
-    } else {
-      console.warn('⚠️ Missing parameters:', { regulation: reg, university: uni, branch: br, year: yr, semester: sem });
+    if (!reg || !uni || !br || !yr || !sem) {
+      setSubjects([]);
       setLoading(false);
+      return undefined;
     }
+
+    let isActive = true;
+    setLoading(true);
+
+    apiService
+      .getSemesterSubjects({
+        regulation: reg,
+        university: uni,
+        branch: br,
+        year: yr,
+        semester: sem,
+      })
+      .then((data) => {
+        if (!isActive) return;
+        const resolvedSubjects =
+          data?.subjects || data?.[reg]?.[uni]?.[br]?.[yr]?.[sem]?.subjects || [];
+        setSubjects(resolvedSubjects);
+      })
+      .catch((error) => {
+        if (!isActive) return;
+        console.error('Error loading subjects:', error);
+        setSubjects([]);
+      })
+      .finally(() => {
+        if (isActive) setLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
   }, [location]);
 
   // 📥 Fetch subjects based on resolved path in JSON
-  const fetchSubjects = async (reg, uni, br, yr, sem) => {
-    try {
-      const response = await fetch(API_ENDPOINTS.syllabus);
-      const data = await response.json();
-
-      console.log('✅ Full syllabus JSON:', data);
-
-      const semesterData = data?.[reg]?.[uni]?.[br]?.[yr]?.[sem]?.subjects;
-      console.log('📘 Extracted semesterData:', semesterData);
-
-      const subjectsList = semesterData || [];
-      console.log('📚 Subjects found:', subjectsList);
-
-      setSubjects(subjectsList);
-    } catch (error) {
-      console.error('❌ Error loading subjects:', error);
-      setSubjects([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleSubjectSelect = (subjectName) => {
     navigate(
       `/units?regulation=${regulation}&university=${university}&branch=${branch}&year=${year}&semester=${semester}&subject=${encodeURIComponent(
@@ -88,20 +95,10 @@ const Subjects = () => {
   return (
     <div className="subjectpage-root">
       {/* Animated Background */}
-      <div className="subjectpage-bg">
-        <div className="bg-dot dot1"></div>
-        <div className="bg-dot dot2"></div>
-      </div>
+      <DecorativeBackground className="subjectpage-bg" dotCount={2} />
 
       {/* Header */}
-      <div className="subjectpage-header">
-        <button className="subjectpage-back" onClick={() => navigate(-1)}>
-          ←
-        </button>
-        <div className="navbar-logo-header">
-          <BookOpen className="w-6 h-6 text-cyan-400" onClick={() => navigate('/')} />
-        </div>
-      </div>
+      <LibraryPageHeader className="subjectpage-header" backButtonClassName="subjectpage-back" onBack={() => navigate(-1)} />
 
       {/* Main Content */}
       <div className="subjectpage-main">
@@ -118,20 +115,23 @@ const Subjects = () => {
 
         <div className="subjectpage-grid">
           {subjects.length > 0 ? (
-            subjects.map((subject, index) => (
-              <Card key={index} className="subject-card" onClick={() => handleSubjectSelect(subject.name)}>
-                <div className="subject-card-content">
-                  <div className="subject-index">{String(index + 1).padStart(2, '0')}</div>
-                  <div>
-                    <div className="subject-code">{subject.name}</div>
-                    <div className="subject-name">
-                      {subject.unitNames ? `${subject.unitNames.length} Units Available` : 'Coming Soon'}
+            subjects.map((subject, index) => {
+              const subjectTitle = subject.name || subject.subjectName || '';
+              return (
+                <Card key={subjectTitle || index} className="subject-card" onClick={() => handleSubjectSelect(subjectTitle)}>
+                  <div className="subject-card-content">
+                    <div className="subject-index">{String(index + 1).padStart(2, '0')}</div>
+                    <div>
+                      <div className="subject-code">{subjectTitle}</div>
+                      <div className="subject-name">
+                        {subject.unitNames ? `${subject.unitNames.length} Units Available` : 'Coming Soon'}
+                      </div>
+                      <div className="subject-desc">Click to view units</div>
                     </div>
-                    <div className="subject-desc">Click to view units</div>
                   </div>
-                </div>
-              </Card>
-            ))
+                </Card>
+              );
+            })
           ) : (
             <div className="no-subjects" style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#d1d5db' }}>
               No subjects available for this combination
