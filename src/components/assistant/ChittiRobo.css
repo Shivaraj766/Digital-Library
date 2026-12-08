@@ -13,8 +13,8 @@
 }
 
 .chitti-robo-container:hover {
-  box-shadow: 
-    0 4px 32px rgba(0, 255, 255, 0.4), 
+  box-shadow:
+    0 4px 32px rgba(0, 255, 255, 0.4),
     0 2px 16px rgba(24, 22, 22, 0.2),
     0 0 0 3px rgba(0, 255, 255, 0.2);
   transform: scale(1.05);
@@ -101,17 +101,17 @@
 }
 
 @keyframes textRotate {
-  0%, 12% { 
-    opacity: 0; 
-    transform: translateX(-50%) scale(0.8); 
+  0%, 12% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
   }
-  15%, 35% { 
-    opacity: 1; 
-    transform: translateX(-50%) scale(1); 
+  15%, 35% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
   }
-  40%, 100% { 
-    opacity: 0; 
-    transform: translateX(-50%) scale(0.8); 
+  40%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
   }
 }
 
@@ -129,47 +129,47 @@
 }
 
 @keyframes textRotateRight {
-  0%, 12% { 
-    opacity: 0; 
-    transform: translateY(-50%) scale(0.8); 
+  0%, 12% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
   }
-  15%, 35% { 
-    opacity: 1; 
-    transform: translateY(-50%) scale(1); 
+  15%, 35% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
   }
-  40%, 100% { 
-    opacity: 0; 
-    transform: translateY(-50%) scale(0.8); 
+  40%, 100% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
   }
 }
 
 @keyframes textRotateBottom {
-  0%, 12% { 
-    opacity: 0; 
-    transform: translateX(-50%) scale(0.8); 
+  0%, 12% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
   }
-  15%, 35% { 
-    opacity: 1; 
-    transform: translateX(-50%) scale(1); 
+  15%, 35% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
   }
-  40%, 100% { 
-    opacity: 0; 
-    transform: translateX(-50%) scale(0.8); 
+  40%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
   }
 }
 
 @keyframes textRotateLeft {
-  0%, 12% { 
-    opacity: 0; 
-    transform: translateY(-50%) scale(0.8); 
+  0%, 12% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
   }
-  15%, 35% { 
-    opacity: 1; 
-    transform: translateY(-50%) scale(1); 
+  15%, 35% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
   }
-  40%, 100% { 
-    opacity: 0; 
-    transform: translateY(-50%) scale(0.8); 
+  40%, 100% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
   }
 }
 
@@ -259,7 +259,7 @@ canvas {
     top: 8px;
     right: 8px;
   }
-  
+
   /* Mobile animated text adjustments */
   .animated-text-container {
     top: -30px;
@@ -267,32 +267,32 @@ canvas {
     width: 210px;
     height: 150px;
   }
-  
+
   .animated-text {
     font-size: 0.7rem;
     text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
   }
-  
+
   .animated-text.text-1 {
     top: 10px;
   }
-  
+
   .animated-text.text-2 {
     right: 15px;
   }
-  
+
   .animated-text.text-3 {
     bottom: 10px;
   }
-  
+
   .animated-text.text-4 {
     left: 15px;
   }
-  
+
   .robot-instruction {
     bottom: -30px;
   }
-  
+
   .robot-instruction p {
     font-size: 0.75rem;
     padding: 0.3rem 0.8rem;
