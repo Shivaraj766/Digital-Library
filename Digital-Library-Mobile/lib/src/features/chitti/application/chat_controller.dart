@@ -30,6 +30,7 @@ class ChatState {
     this.selected = const [],
     this.busy = false,
     this.uploading = false,
+    this.documentsUnavailable = false,
     this.progress = 0,
     this.maxDocs = 5,
     this.maxBytes = 10485760,
@@ -41,7 +42,7 @@ class ChatState {
   final List<ChatMessage> messages;
   final List<dynamic> documents;
   final List<String> selected;
-  final bool busy, uploading, showDocuments;
+  final bool busy, uploading, showDocuments, documentsUnavailable;
   final bool? online;
   final double progress;
   final int maxDocs, maxBytes;
@@ -53,6 +54,7 @@ class ChatState {
     List<String>? selected,
     bool? busy,
     bool? uploading,
+    bool? documentsUnavailable,
     double? progress,
     int? maxDocs,
     int? maxBytes,
@@ -67,6 +69,7 @@ class ChatState {
     selected: selected ?? this.selected,
     busy: busy ?? this.busy,
     uploading: uploading ?? this.uploading,
+    documentsUnavailable: documentsUnavailable ?? this.documentsUnavailable,
     progress: progress ?? this.progress,
     maxDocs: maxDocs ?? this.maxDocs,
     maxBytes: maxBytes ?? this.maxBytes,
@@ -144,13 +147,15 @@ class ChatController extends Notifier<ChatState> {
       final health = await repository.health();
       if (epoch != _epoch) return;
       state = state.copy(online: health['backendReady'] == true);
-      if (ref.read(userProvider) != null) await refreshDocuments();
+      if (ref.read(userProvider) != null) {
+        await refreshDocuments(quietOnUnavailable: true);
+      }
     } catch (_) {
       if (epoch == _epoch) state = state.copy(online: false);
     }
   }
 
-  Future<void> refreshDocuments() async {
+  Future<void> refreshDocuments({bool quietOnUnavailable = false}) async {
     if (_polling || ref.read(userProvider) == null) return;
     _polling = true;
     final epoch = _epoch;
@@ -164,9 +169,22 @@ class ChatController extends Notifier<ChatState> {
         selected: state.selected.where(ids.contains).toList(),
         maxDocs: data['max_documents_per_conversation'] as int?,
         maxBytes: data['max_upload_bytes'] as int?,
+        documentsUnavailable: false,
       );
     } catch (e) {
-      if (epoch == _epoch) report(safeError(e));
+      if (epoch == _epoch) {
+        final unavailable = isBackendUnavailableError(e);
+        if (unavailable) {
+          state = state.copy(documentsUnavailable: true);
+        }
+        if (!unavailable || !quietOnUnavailable) {
+          report(
+            unavailable
+                ? 'Private document RAG is unavailable in the cloud backend. General and Digital Library modes remain online.'
+                : safeError(e),
+          );
+        }
+      }
     } finally {
       _polling = false;
     }

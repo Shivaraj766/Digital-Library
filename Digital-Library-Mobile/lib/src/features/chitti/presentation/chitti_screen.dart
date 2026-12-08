@@ -389,11 +389,14 @@ class _ChittiState extends ConsumerState<ChittiScreen>
                         ],
                       ),
                       if (state.documents.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(16),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
                           child: Text(
-                            'No documents uploaded yet.',
-                            style: TextStyle(color: Color(0xff94a3b8)),
+                            state.documentsUnavailable
+                                ? 'Private document uploads are unavailable on the cloud deployment. General and Digital Library modes remain online.'
+                                : 'No documents uploaded yet.',
+                            style: const TextStyle(color: Color(0xff94a3b8)),
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       Flexible(
