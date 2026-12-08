@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Chitti authentication end-to-end check</title>
+<h1>Chitti authentication end-to-end check</h1>
+<p>Uses the existing signed-in session and normal API routes. Uploads one clearly
+marked synthetic test fixture. No credentials or session values are displayed.</p>
+<button id="run">Run authenticated checks</button>
+<pre id="results" role="status">Ready</pre>
+<script type="module">
+const output = document.querySelector('#results');
+const button = document.querySelector('#run');
+const fixture = 'SYNTHETIC AUTHENTICATION TEST FIXTURE. This is integration test data, not academic material. The verification phrase is violet lantern. The synthetic project is used only to verify authenticated document upload, retrieval, and cited answers.';
+function log(text) { output.textContent += '\n' + text; }
+function check(value, message) { if (!value) throw new Error(message); }
+async function json(path, options = {}) {
+  const response = await fetch('/api/chitti/' + path, {cache:'no-store', ...options});
+  const data = await response.json();
+  check(response.ok, path + ': HTTP ' + response.status + ' (' + (data.error?.code || 'error') + ')');
+  return data;
+}
+function post(body) { return {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}; }
+async function stream(body, expectCitation) {
+  const response = await fetch('/api/chitti/chat/stream', post(body));
+  check(response.ok, 'Stream HTTP ' + response.status);
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '', tokens = 0, terminal = false, citation = false;
+  while (true) {
+    const {value, done} = await reader.read();
+    buffer += decoder.decode(value, {stream:!done});
+    let boundary;
+    while ((boundary = buffer.indexOf('\n\n')) >= 0) {
+      const block = buffer.slice(0, boundary);
+      buffer = buffer.slice(boundary + 2);
+      const lines = block.split('\n');
+      const event = lines.find(line => line.startsWith('event: '))?.slice(7);
+      const dataLine = lines.find(line => line.startsWith('data: '));
+      const data = dataLine ? JSON.parse(dataLine.slice(6)) : {};
+      check(event !== 'error', 'SSE error: ' + (data.error?.code || 'unknown'));
+      if (event === 'token') { tokens++; if (tokens === 1) log('First streamed text received before completion'); }
+      if (event === 'citation') citation = Boolean(data.citations?.length);
+      if (event === 'done') terminal = true;
+    }
+    if (done) break;
+  }
+  check(tokens > 0 && terminal, 'Stream must contain text and a done event');
+  if (expectCitation) check(citation, 'Document stream must include citations');
+  log('PASS streaming: ' + tokens + ' text events, valid completion' + (citation ? ', citations' : ''));
+}
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  output.textContent = 'Running live checks';
+  try {
+    const health = await json('health');
+    check(health.authenticated, 'A real signed-in Supabase session is required');
+    check(health.backendHealthy && health.backendReady, 'Backend must be ready');
+    log('PASS live Supabase session and backend readiness');
+    const denial = await fetch('/api/chitti/documents', {credentials:'omit', headers:{'X-Chitti-User-Id':'forged-user','X-Chitti-Internal-Secret':'invalid-test-secret'}});
+    check(denial.status === 401, 'Browser-supplied identity must not authenticate');
+    log('PASS unauthenticated impersonation denied');
+    const chat = await json('chat', post({message:'Reply briefly: what is 2 + 2?'}));
+    check(Boolean(chat.answer?.trim()), 'Chat must return text');
+    log('PASS authenticated general chat');
+    await stream({message:'Reply with just the numbers 1, 2, 3.'}, false);
+    const form = new FormData();
+    form.set('file', new File([fixture], 'chitti-auth-browser-fixture.txt', {type:'text/plain'}));
+    form.set('wait', 'true');
+    const uploaded = await json('documents/upload', {method:'POST', body:form});
+    check(uploaded.status === 'ready', 'Document indexing must finish');
+    output.dataset.documentId = uploaded.id;
+    log('PASS authenticated upload and indexing');
+    const retrieved = await json('documents/' + encodeURIComponent(uploaded.id));
+    check(retrieved.id === uploaded.id && retrieved.status === 'ready', 'Uploaded document must be retrievable');
+    const listed = await json('documents');
+    check(listed.documents.some(document => document.id === uploaded.id), 'Document must be listed for its owner');
+    log('PASS owner document retrieval and listing');
+    const results = await json('documents/search', post({query:'verification phrase',document_ids:[uploaded.id]}));
+    check(results.results.some(result => result.document_id === uploaded.id && result.excerpt.includes('violet lantern')), 'Search must return the uploaded fixture');
+    log('PASS authenticated document search');
+    const question = {message:'What is the verification phrase?', mode:'documents',document_ids:[uploaded.id]};
+    const answer = await json('chat', post(question));
+    check(answer.answer?.toLowerCase().includes('violet lantern'), 'Answer must use the test document');
+    check(answer.citations?.some(citation => citation.document_id === uploaded.id), 'Answer must cite the owned document');
+    log('PASS document answer with verified citation');
+    await stream(question, true);
+    log('ALL LIVE BROWSER CHECKS PASSED');
+  } catch (error) {
+    log('FAILED: ' + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</html>
