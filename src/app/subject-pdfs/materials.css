@@ -232,24 +232,24 @@
   .subject-pdfs-header {
     padding: 1rem;
   }
-  
+
   .subject-pdfs-main {
     padding: 2rem 1rem;
   }
-  
+
   .subject-pdfs-titlebox h1 {
     font-size: 2rem;
   }
-  
+
   .pdfs-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-  
+
   .pdf-card {
     padding: 1rem;
   }
-  
+
   .pdf-card-content {
     gap: 0.75rem;
   }
@@ -259,11 +259,11 @@
   .subject-pdfs-titlebox h1 {
     font-size: 1.7rem;
   }
-  
+
   .subject-pdfs-titlebox p {
     font-size: 1rem;
   }
-  
+
   .pdf-title {
     font-size: 1rem;
   }

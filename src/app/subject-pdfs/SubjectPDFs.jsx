@@ -1,7 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from '@/lib/navigation';
 import { BookOpen, FileText, Download, ArrowLeft, ExternalLink } from 'lucide-react';
-import './index.css';
+
+const samplePDFLinks = [
+  { name: 'Unit 1 - Introduction', url: '#', type: 'PDF' },
+  { name: 'Unit 2 - Fundamentals', url: '#', type: 'PDF' },
+  { name: 'Unit 3 - Advanced Topics', url: '#', type: 'PDF' },
+  { name: 'Unit 4 - Applications', url: '#', type: 'PDF' },
+  { name: 'Unit 5 - Case Studies', url: '#', type: 'PDF' },
+];
 
 const SubjectPDFs = () => {
   const navigate = useNavigate();
@@ -11,23 +20,14 @@ const SubjectPDFs = () => {
   const [pdfLinks, setPdfLinks] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Sample PDF links - these would typically come from your Google Drive API
-  const samplePDFLinks = [
-    { name: 'Unit 1 - Introduction', url: '#', type: 'PDF' },
-    { name: 'Unit 2 - Fundamentals', url: '#', type: 'PDF' },
-    { name: 'Unit 3 - Advanced Topics', url: '#', type: 'PDF' },
-    { name: 'Unit 4 - Applications', url: '#', type: 'PDF' },
-    { name: 'Unit 5 - Case Studies', url: '#', type: 'PDF' },
-  ];
-
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const name = decodeURIComponent(params.get('subject') || '');
-    const folder = decodeURIComponent(params.get('driveFolder') || '');
-    
+    const name = params.get('subject') || '';
+    const folder = params.get('driveFolder') || '';
+
     setSubjectName(name);
     setDriveFolder(folder);
-    
+
     // Simulate loading PDF links from Google Drive
     setTimeout(() => {
       setPdfLinks(samplePDFLinks);
@@ -71,11 +71,11 @@ const SubjectPDFs = () => {
         <div className="subject-pdfs-titlebox">
           <h1>{subjectName}</h1>
           <p>Study Materials & Resources</p>
-          
+
           {driveFolder && (
             <div className="drive-folder-section">
-              <button 
-                className="drive-folder-btn" 
+              <button
+                className="drive-folder-btn"
                 onClick={() => window.open(driveFolder, '_blank')}
               >
                 <ExternalLink className="w-5 h-5" />
@@ -113,8 +113,8 @@ const SubjectPDFs = () => {
             <div className="no-pdfs">
               <p>No materials available for this subject</p>
               {driveFolder && (
-                <button 
-                  className="drive-folder-btn" 
+                <button
+                  className="drive-folder-btn"
                   onClick={() => window.open(driveFolder, '_blank')}
                 >
                   <ExternalLink className="w-5 h-5" />
