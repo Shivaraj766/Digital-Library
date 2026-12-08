@@ -4,7 +4,7 @@
   position: relative;
   overflow: hidden;
   font-family: 'Segoe UI', Arial, sans-serif;
-  
+
 }
 .branchpage-bg .bg-dot {
   position: absolute;
@@ -39,7 +39,7 @@
   justify-content: space-between;
   max-width: 1500px;
   margin: 0 auto;
-  
+
 }
 .branchpage-back {
   background: rgba(0,0,0,0.5);
