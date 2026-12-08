@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 
 class ErrorBoundary extends React.Component {
@@ -18,7 +20,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       // Check if this is being used for a page component (has larger UI)
       const isPageError = this.props.isPageLevel || false;
-      
+
       if (isPageError) {
         return (
           <div style={{
@@ -39,14 +41,14 @@ class ErrorBoundary extends React.Component {
             <p style={{ color: '#ccc', marginBottom: '20px' }}>
               The page encountered an error. Please try refreshing or go back.
             </p>
-            <button 
-              onClick={() => window.location.reload()} 
-              style={{ 
-                padding: '10px 20px', 
-                backgroundColor: '#00ffff', 
-                color: '#000', 
-                border: 'none', 
-                borderRadius: '5px', 
+            <button
+              onClick={() => window.location.reload()}
+              style={{
+                padding: '10px 20px',
+                backgroundColor: '#00ffff',
+                color: '#000',
+                border: 'none',
+                borderRadius: '5px',
                 cursor: 'pointer',
                 fontSize: '1rem',
                 marginRight: '10px'
@@ -54,14 +56,14 @@ class ErrorBoundary extends React.Component {
             >
               Refresh Page
             </button>
-            <button 
-              onClick={() => window.history.back()} 
-              style={{ 
-                padding: '10px 20px', 
-                backgroundColor: 'transparent', 
-                color: '#00ffff', 
-                border: '2px solid #00ffff', 
-                borderRadius: '5px', 
+            <button
+              onClick={() => window.history.back()}
+              style={{
+                padding: '10px 20px',
+                backgroundColor: 'transparent',
+                color: '#00ffff',
+                border: '2px solid #00ffff',
+                borderRadius: '5px',
                 cursor: 'pointer',
                 fontSize: '1rem'
               }}
@@ -71,7 +73,7 @@ class ErrorBoundary extends React.Component {
           </div>
         );
       }
-      
+
       return (
         <div style={{
           width: '100%',
