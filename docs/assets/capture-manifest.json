@@ -1,0 +1,98 @@
+[
+  {
+    "file": "web-home.jpg",
+    "label": "Homepage",
+    "url": "https://digital-library-x8wa.vercel.app/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:46:53.029Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-branches.jpg",
+    "label": "Branch navigation",
+    "url": "https://digital-library-x8wa.vercel.app/branches?regulation=R23&university=JNTUGV&branch=CSE&year=1&semester=1",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:46:55.900Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-semesters.jpg",
+    "label": "Semester navigation",
+    "url": "https://digital-library-x8wa.vercel.app/semesters?regulation=R23&university=JNTUGV&branch=CSE&year=1&semester=1",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:46:58.063Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-subjects.jpg",
+    "label": "Academic subject discovery",
+    "url": "https://digital-library-x8wa.vercel.app/subjects?regulation=R23&university=JNTUGV&branch=CSE&year=1&semester=1",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:47:00.995Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-units.jpg",
+    "label": "Syllabus unit details",
+    "url": "https://digital-library-x8wa.vercel.app/units?regulation=R23&university=JNTUGV&branch=CSE&year=1&semester=1&subject=Linear%20Algebra%20and%20Calculus",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:47:03.012Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-search.jpg",
+    "label": "Subject search: math",
+    "url": "https://digital-library-x8wa.vercel.app/units?regulation=R23&university=JNTUGV&branch=CSE&year=1&semester=1&subject=Linear%20Algebra%20and%20Calculus",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:47:03.223Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-chitti-general.jpg",
+    "label": "General mode, initial state",
+    "url": "https://digital-library-x8wa.vercel.app/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:47:18.046Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  },
+  {
+    "file": "web-chitti-library.jpg",
+    "label": "Digital Library mode, initial state",
+    "url": "https://digital-library-x8wa.vercel.app/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "capturedAt": "2026-12-09T07:47:18.143Z",
+    "authenticated": false,
+    "inferenceRequested": false
+  }
+]
