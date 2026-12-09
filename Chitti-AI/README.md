@@ -1,8 +1,6 @@
 # Chitti AI
 
-Phase 1 of an independent educational AI platform: a local FastAPI backend for the
-existing `chitti:v0.1` Ollama model, plus a PDF-to-JSONL dataset pipeline. The Python
-package remains `chitti_ai`. This project is separate from `Digital-Library`.
+Local educational AI backend built with FastAPI, Ollama (`chitti:v0.1` + `all-minilm:22m`), PDF/DOCX/TXT/PPTX document intelligence (RAG), and a PDF-to-JSONL dataset pipeline. The Python package is `chitti_ai`. See the [root portfolio](../README.md) for how it connects with the Next.js gateway and Flutter app.
 
 ## Run the backend
 
@@ -71,9 +69,7 @@ system instructions are retained. Excess inference requests receive HTTP 429 wit
 `Retry-After: 1`. Cancellation, timeout, and disconnection close the upstream
 request and release its slot. Readiness has a separate maximum five-second budget.
 
-There is no authentication or CORS middleware in this local phase. Keep the server
-on loopback. A Next.js server can later proxy this API; direct browser integration
-needs a deliberate origin allowlist. Do not expose it by overriding Uvicorn's host.
+Authentication is enforced when accessed via verified Supabase JWTs and/or server-to-server gateway shared secrets (`src/chitti_ai/core/auth.py`). Keep the server on loopback when proxied behind Next.js; direct browser integration requires an explicit origin allowlist and verified identity controls. See [PHASE2_RAG.md](docs/PHASE2_RAG.md) for document upload, chunking, `all-minilm:22m` embeddings, SQLite / Supabase pgvector storage, and citation rules.
 
 ## Process academic PDFs
 
@@ -133,15 +129,16 @@ Executed checks and observed results are recorded in
 src/chitti_ai/
   app.py                  FastAPI factory and client lifespan
   cli.py                  Local server entry point
-  api/                    Routes and disconnect-aware SSE transport
-  core/                   Validated settings and safe public errors
-  schemas/                Request, response, and upstream contracts
-  integrations/ollama.py   Asynchronous Ollama integration
-  services/chat.py         Chat orchestration and inference admission
+  api/                    Chat, documents, health, and disconnect-aware SSE routes
+  core/                   Validated settings, auth verification, and safe errors
+  schemas/                Request, response, document, and upstream contracts
+  integrations/           Asynchronous Ollama chat and embedding clients
+  documents/              Extraction, chunking, and SQLite / Supabase pgvector stores
+  services/               Chat orchestration, document lifecycle, RAG, and admission
   datasets/               PDF extraction, schemas, deduplication, and CLI
 tests/
-  unit/                   Configuration, client, services, and dataset checks
-  integration/            HTTP contracts, cancellation, CLI, and opt-in live test
+  unit/                   Configuration, auth, RAG, services, and dataset checks
+  integration/            HTTP contracts, cancellation, CLI, isolation, and opt-in live tests
 data/
   raw/pdfs/
   raw/syllabus/
@@ -149,8 +146,7 @@ data/
   manifests/
 ```
 
-See [ARCHITECTURE.md](docs/ARCHITECTURE.md), [ROADMAP.md](docs/ROADMAP.md), and
-[AGENTS.md](AGENTS.md). Keep the retained, unignored `uv.lock` in version control;
-existing third-party dependency requirements are unchanged. This phase does not
-implement RAG, a database,
-fine-tuning, OCR, or a frontend.
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md), [PHASE2_RAG.md](docs/PHASE2_RAG.md),
+[ROADMAP.md](docs/ROADMAP.md), and [AGENTS.md](AGENTS.md). Keep the retained, unignored
+`uv.lock` in version control; existing third-party dependency requirements are unchanged.
+This service does not perform base-model fine-tuning, scanned-PDF OCR, or frontend UI rendering.

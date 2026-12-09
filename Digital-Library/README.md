@@ -45,9 +45,11 @@ The `/api/syllabus` route serves data from `public/syllabus_final.json` with in-
 
 For an end-to-end check, start the app with the project's public values and the settings above, register an email address you control, follow the confirmation email, log in, open a `/subject-pdfs` URL, log out, and repeat with a recovery email. Use a development project for testing.
 
-## Materials access
+## Materials access & shared Chitti gateway
 
-Login protects the `/subject-pdfs` page, not the underlying files. The normal units screen opens unit and syllabus links supplied by the public `/api/syllabus` response. Links and paths are also present in publicly served `public/syllabus_final.json` and `public/syllabus.json`; the bundled `src/app/subjects/all_subjects_data.json` includes Google Drive folder links. Google Drive access depends on each folder or file's sharing settings. There are currently no member-only API endpoints; making files private requires a separate storage and authorization design.
+Login protects the `/subject-pdfs` page, not the underlying files. The normal units screen opens unit and syllabus links supplied by the public `/api/syllabus` response. Links and paths are also present in publicly served `public/syllabus_final.json` and `public/syllabus.json`; the bundled `src/app/subjects/all_subjects_data.json` includes Google Drive folder links. Google Drive access depends on each folder or file's sharing settings.
+
+This application also serves as the shared same-origin gateway for both the web UI and the native Flutter app (`src/app/api/chitti/*`, `/api/subjects`, `/api/syllabus`, `/api/health`). Academic endpoints are public, while private document endpoints (`/api/chitti/documents/*`) enforce verified Supabase session cookies or mobile `Authorization: Bearer` tokens (`src/lib/chitti/server.js`). General/Library chat supports either local FastAPI/Ollama (`CHITTI_PROVIDER=local`) or signed Hugging Face ZeroGPU (`CHITTI_PROVIDER=huggingface`). See [root architecture](../docs/ARCHITECTURE.md) and [API docs](../docs/API.md).
 
 ## Scripts
 
