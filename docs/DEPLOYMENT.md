@@ -12,6 +12,10 @@
 | Android native client | Signed release APK (`app-release.apk`, `com.digitallibrary.digital_library`) | **Built locally; not published on GitHub Releases** | `Digital-Library-Mobile/` |
 | Private document RAG | FastAPI + Ollama (`all-minilm:22m`, `chitti:v0.1`) | **Local / separate host required** | `Chitti-AI/` |
 
+![Production deployment architecture](assets/architecture/production-deployment.svg)
+
+*Editable Mermaid source: [`production-deployment.mmd`](assets/architecture/production-deployment.mmd).*
+
 ---
 
 ## What works without the development laptop running

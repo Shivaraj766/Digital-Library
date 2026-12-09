@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 552" width="1200" height="552" role="img" aria-labelledby="title desc">
+  <title id="title">Production Deployment Architecture</title>
+  <desc id="desc">Live Vercel, Supabase Auth, and Hugging Face ZeroGPU infrastructure vs local/pending services</desc>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071527"/>
+      <stop offset="55%" stop-color="#040D1B"/>
+      <stop offset="100%" stop-color="#020611"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="551" rx="18" fill="url(#canvasBg)" stroke="#1E293B"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Production Deployment Architecture</text>
+  <text x="28" y="58" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Live Vercel, Supabase Auth, and Hugging Face ZeroGPU infrastructure vs local/pending services</text>
+  <g transform="translate(660, 22)">
+    <rect x="0" y="0" width="512" height="32" rx="8" fill="#0B162B" stroke="#1E293B"/>
+    <line x1="16" y1="16" x2="40" y2="16" stroke="#22D3EE" stroke-width="2.4"/>
+    <text x="48" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Deployed Production</text>
+    <line x1="184" y1="16" x2="208" y2="16" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="216" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Local / Separate Host</text>
+    <circle cx="368" cy="16" r="4.5" fill="#34D399"/>
+    <text x="380" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Verified Boundary</text>
+  </g>
+  <line x1="28" y1="74" x2="1172" y2="74" stroke="#1E293B" stroke-width="1"/>
+  <rect x="28" y="94" width="256" height="438" rx="14" fill="#061224" fill-opacity="0.55" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="42" y="115" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">USER DEVICES (PUBLIC INTERNET)</text>
+  <rect x="324" y="94" width="496" height="438" rx="14" fill="#061224" fill-opacity="0.55" stroke="#059669" stroke-width="1.3"/>
+  <text x="338" y="115" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">DEPLOYED PRODUCTION CLOUD SERVICES</text>
+  <rect x="860" y="94" width="312" height="438" rx="14" fill="#061224" fill-opacity="0.55" stroke="#D97706" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="874" y="115" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">NOT HOSTED IN CLOUD / PENDING</text>
+  <rect x="46" y="136" width="220" height="120" rx="12" fill="#0B243B" stroke="#22D3EE" stroke-width="1.6" />
+  <g transform="translate(58,148) scale(0.84)"><rect x="2" y="3" width="20" height="15" rx="2" fill="none" stroke="#22D3EE" stroke-width="1.8"/><line x1="2" y1="8" x2="22" y2="8" stroke="#22D3EE" stroke-width="1.6"/><circle cx="5.5" cy="5.5" r="0.9" fill="#22D3EE"/><circle cx="8.5" cy="5.5" r="0.9" fill="#22D3EE"/></g>
+  <text x="84" y="162" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Browser Clients</text>
+  <rect x="204.0" y="230.0" width="52.0" height="18" rx="9" fill="#064E3B" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="230.0" y="242.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">LIVE</text>
+  <text x="60" y="182" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Desktop &amp; mobile browsers</text>
+  <text x="60" y="198" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Anonymous catalog + auth</text>
+  <text x="60" y="214" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">General &amp; Library AI chat</text>
+  <rect x="46" y="276" width="220" height="140" rx="12" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <g transform="translate(58,288) scale(0.84)"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="84" y="302" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Android Release APK</text>
+  <rect x="204.0" y="390.0" width="52.0" height="18" rx="9" fill="#0C4A6E" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="230.0" y="402.5" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">BUILT</text>
+  <text x="60" y="322" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">app-release.apk (79.7 MB)</text>
+  <text x="60" y="338" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">v2 RSA upload-keystore signed</text>
+  <text x="60" y="354" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Rejects local/HTTP origins</text>
+  <rect x="46" y="434" width="220" height="78" rx="12" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <g transform="translate(58,446) scale(0.84)"><path d="M6.5 3h7l4 4v14h-11z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 3v4h4" fill="none" stroke="#38BDF8" stroke-width="1.6"/><line x1="9" y1="12" x2="15" y2="12" stroke="#38BDF8" stroke-width="1.6"/><line x1="9" y1="16" x2="14" y2="16" stroke="#38BDF8" stroke-width="1.6"/></g>
+  <text x="84" y="460" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">External Drive App</text>
+  <text x="60" y="480" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Opens 1,255 Drive folders</text>
+  <text x="60" y="496" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Via HTTPS ACTION_VIEW</text>
+  <rect x="344" y="136" width="456" height="128" rx="12" fill="#0B243B" stroke="#22D3EE" stroke-width="1.6" />
+  <g transform="translate(356,148) scale(0.84)"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="#22D3EE" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="#22D3EE" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1" fill="#22D3EE"/><circle cx="7" cy="16.5" r="1" fill="#22D3EE"/></g>
+  <text x="382" y="162" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Vercel: digital-library-x8wa.vercel.app</text>
+  <rect x="738.0" y="147.0" width="52.0" height="18" rx="9" fill="#064E3B" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="764.0" y="159.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">LIVE</text>
+  <text x="358" y="182" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Next.js 16 (Node 26.x, 23 routes)</text>
+  <text x="358" y="198" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Public syllabus JSON &amp; Drive subject catalog</text>
+  <text x="358" y="214" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Server secrets: CHITTI_CLOUD_SECRET only</text>
+  <text x="358" y="230" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Mobile receiveTimeout &amp; route maxDuration: 180s</text>
+  <rect x="344" y="286" width="218" height="114" rx="12" fill="#092B2B" stroke="#34D399" stroke-width="1.6" />
+  <g transform="translate(356,298) scale(0.84)"><path d="M12 2.5l7 3v5.5c0 4.8-3 8.8-7 10.5-4-1.7-7-5.7-7-10.5V5.5l7-3z" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="382" y="312" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Supabase Auth</text>
+  <rect x="500.0" y="297.0" width="52.0" height="18" rx="9" fill="#064E3B" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="526.0" y="309.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">LIVE</text>
+  <text x="358" y="332" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">rqxfrsshrastphhffszr</text>
+  <text x="358" y="348" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Cookie SSR + Bearer auth</text>
+  <text x="358" y="364" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Shared across web/mobile</text>
+  <rect x="582" y="286" width="218" height="114" rx="12" fill="#092B2B" stroke="#34D399" stroke-width="1.6" />
+  <g transform="translate(594,298) scale(0.84)"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a3.5 3.5 0 0 0 .5 9z" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/></g>
+  <text x="620" y="312" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">HF ZeroGPU Space</text>
+  <rect x="719.3" y="374.0" width="70.7" height="18" rx="9" fill="#064E3B" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="754.6" y="386.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">4/min CAP</text>
+  <text x="596" y="332" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">shivaraj07/chitti-ai</text>
+  <text x="596" y="348" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">zero-a10g | Qwen3-1.7B</text>
+  <text x="596" y="364" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">HMAC + ephemeral ledger</text>
+  <rect x="344" y="418" width="456" height="94" rx="12" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <g transform="translate(356,430) scale(0.84)"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="#38BDF8" stroke-width="1.4"/><line x1="9" y1="2.5" x2="9" y2="6" stroke="#38BDF8" stroke-width="1.6"/><line x1="15" y1="2.5" x2="15" y2="6" stroke="#38BDF8" stroke-width="1.6"/><line x1="9" y1="18" x2="9" y2="21.5" stroke="#38BDF8" stroke-width="1.6"/><line x1="15" y1="18" x2="15" y2="21.5" stroke="#38BDF8" stroke-width="1.6"/><line x1="2.5" y1="12" x2="6" y2="12" stroke="#38BDF8" stroke-width="1.6"/><line x1="18" y1="12" x2="21.5" y2="12" stroke="#38BDF8" stroke-width="1.6"/></g>
+  <text x="382" y="444" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Operational Free-Tier Constraints</text>
+  <text x="358" y="464" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Ephemeral Space SQLite resets on restart; anonymous bucket shared.</text>
+  <text x="358" y="480" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Cold starts + HF daily ZeroGPU quota trigger safe 429 cooldowns.</text>
+  <rect x="880" y="136" width="272" height="122" rx="12" fill="#131C2E" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(892,148) scale(0.84)"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="#FBBF24" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="#FBBF24" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1" fill="#FBBF24"/><circle cx="7" cy="16.5" r="1" fill="#FBBF24"/></g>
+  <text x="918" y="162" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Private Document RAG</text>
+  <rect x="1090.0" y="147.0" width="52.0" height="18" rx="9" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="1116.0" y="159.5" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">LOCAL</text>
+  <text x="894" y="182" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">No public CHITTI_BACKEND_URL</text>
+  <text x="894" y="198" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">/api/chitti/documents/* returns</text>
+  <text x="894" y="214" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">503 backend_unavailable;</text>
+  <text x="894" y="230" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">UI keeps General/Library up</text>
+  <rect x="880" y="278" width="272" height="110" rx="12" fill="#111827" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(892,290) scale(0.84)"><path d="M6.5 3h7l4 4v14h-11z" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 3v4h4" fill="none" stroke="#94A3B8" stroke-width="1.6"/><line x1="9" y1="12" x2="15" y2="12" stroke="#94A3B8" stroke-width="1.6"/><line x1="9" y1="16" x2="14" y2="16" stroke="#94A3B8" stroke-width="1.6"/></g>
+  <text x="918" y="304" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Static Syllabus PDFs</text>
+  <rect x="1090.0" y="289.0" width="52.0" height="18" rx="9" fill="#1E293B" stroke="#64748B" stroke-opacity="0.45"/>
+  <text x="1116.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">404</text>
+  <text x="894" y="324" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">/semester-syllabus/*.pdf</text>
+  <text x="894" y="340" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">paths return 404 on Vercel;</text>
+  <text x="894" y="356" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">real files reside on Drive</text>
+  <rect x="880" y="406" width="272" height="108" rx="12" fill="#111827" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(892,418) scale(0.84)"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#94A3B8" stroke-width="1.8"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="918" y="432" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Device &amp; Release Checks</text>
+  <rect x="1083.9" y="488.0" width="58.1" height="18" rx="9" fill="#1E293B" stroke="#64748B" stroke-opacity="0.45"/>
+  <text x="1113.0" y="500.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">PENDING</text>
+  <text x="894" y="452" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Physical phone install check</text>
+  <text x="894" y="468" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Supabase deep-link allowlist</text>
+  <text x="894" y="484" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">iOS App Store signing</text>
+  <path d="M 266 195 L 344 195" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <rect x="281.2" y="171.0" width="47.5" height="20" rx="6" fill="#071426" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="305.0" y="185.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">HTTPS</text>
+  <path d="M 266 336 L 306 336 L 306 224 L 344 224" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="281.2" y="272.0" width="47.5" height="20" rx="6" fill="#071426" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="305.0" y="286.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">HTTPS</text>
+  <path d="M 266 376 L 318 376 L 318 472 L 266 472" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 453 264 L 453 286" fill="none" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 691 264 L 691 286" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 800 192 L 880 192" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,4"/>
+  <rect x="822.5" y="168.0" width="34.9" height="20" rx="6" fill="#071426" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="840.0" y="182.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">503</text>
+  <path d="M 800 232 L 842 232 L 842 332 L 880 332" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowSlate)" stroke-dasharray="6,4"/>
+</svg>

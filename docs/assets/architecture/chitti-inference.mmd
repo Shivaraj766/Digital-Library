@@ -1,0 +1,23 @@
+flowchart TD
+    Req["POST /api/chitti/chat or /chat/stream"] --> Verify["Verify Cookie or Bearer Token & Normalize Input"]
+    Verify --> Route{"Provider & Mode"}
+
+    Route -->|"CHITTI_PROVIDER=huggingface (general / library)"| LibCtx["Library: Rank <=3 Syllabus Records (Keyword Match)"]
+    LibCtx --> Budget["Trim History (2048 ctx, 512 out, T=0.3, Thinking Off)"]
+    Budget --> Sign["HMAC-SHA256 Sign (Body + Subject + Timestamp + Nonce)"]
+    Sign --> SpaceGate["HF Space policy.py (Verify HMAC, Expiry, Nonce, Quota)"]
+    SpaceGate --> ZeroGPU["ZeroGPU zero-a10g (Qwen/Qwen3-1.7B bf16 SDPA)"]
+    ZeroGPU --> CloudSSE["Gradio Cumulative Text -> Token Delta + Done SSE"]
+
+    Route -.->|"CHITTI_PROVIDER=local or mode=documents"| LocalAuth["FastAPI Verifies Shared Secret + User ID"]
+    LocalAuth --> DocScope{"Document IDs Selected?"}
+    DocScope -->|"Yes"| Rag["Hybrid Embedding + Keyword Search (<=5 Docs)"]
+    DocScope -->|"No"| PromptBuild["Build Educational Prompt (Modelfile Instructions)"]
+    Rag --> PromptBuild
+    PromptBuild --> Gate["InferenceGate (Single Worker, Concurrency=1)"]
+    Gate --> Ollama["Ollama Runtime (chitti:v0.1)"]
+    Ollama --> CiteCheck["Validate Citations Against Retrieved Chunks"]
+    CiteCheck --> LocalSSE["NDJSON -> Token, Citation, Done SSE"]
+
+    CloudSSE --> Out["Stream to Web or Flutter Client"]
+    LocalSSE --> Out

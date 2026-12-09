@@ -1,0 +1,17 @@
+flowchart LR
+    Upload["Authenticated Upload (<=10 MiB: PDF, DOCX, TXT, PPTX)"] --> Validate["Validate Filename, Magic Bytes, Size & Archive Cap"]
+    Validate --> Extract["Extract Text & Pages (PyMuPDF, python-docx, python-pptx)"]
+    Extract --> Chunk["Chunk Text (180-220 Tokens, 30 Overlap, Metadata)"]
+    Chunk --> Embed["Ollama Embeddings (all-minilm:22m, Batch 8, Max 256)"]
+    Embed --> Store{"Storage Backend"}
+    Store -->|"Local Default"| SQLite["SQLite (Vectors + Content) & Files on Disk"]
+    Store -.->|"Production Migration"| PG["Supabase Postgres (pgvector + tsvector) & Private Bucket"]
+    Query["Owner-Scoped Query (<=5 Document IDs)"] --> Search["Hybrid Semantic + Keyword Retrieval (Owner Filtered)"]
+    SQLite --> Search
+    PG -.-> Search
+    Search --> Shield["Wrap in untrusted_document_context (Tag Neutralization)"]
+    Shield --> Synth{"Long Summary Needed?"}
+    Synth -->|"Yes (>2048 ctx)"| Hier["Sequential Batch Summary + Final Synthesis"]
+    Synth -->|"No"| LLM["Chitti Answer / Abstain If Evidence Missing"]
+    Hier --> LLM
+    LLM --> Cite["Return Verified Chunk Citations"]

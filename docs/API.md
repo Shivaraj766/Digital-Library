@@ -65,6 +65,10 @@ This command consumes shared inference quota. It is not part of the documentatio
 
 Before streaming headers, failures use HTTP status and JSON. After headers, a failure uses `error`, not a false `done`. Premature EOF without completion is a failure. A disconnected client cannot receive a terminal event. Stop/abort propagates to the upstream request; work and quota already spent are not refunded by implication.
 
+![SSE streaming and cancellation flow](assets/architecture/sse-streaming.svg)
+
+*Editable Mermaid source: [`sse-streaming.mmd`](assets/architecture/sse-streaming.mmd).*
+
 ## Documents: separate backend required
 
 All these endpoints require a verified user and a reachable `CHITTI_BACKEND_URL`. They do not become available merely because the ZeroGPU Space is ready.

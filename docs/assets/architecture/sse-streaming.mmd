@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant UI as "Flutter ChatController / Web UI"
+    participant Client as "Flutter parseSse() / Next.js Route"
+    participant Upstream as "ZeroGPU Gradio Client / Ollama Stream"
+
+    UI->>Client: "POST /api/chitti/chat/stream (CancelToken / AbortSignal)"
+    Client->>Upstream: "Open Upstream Generation Stream"
+    Upstream-->>Client: "HTTP 200 (text/event-stream) or Pre-Stream 429/503 JSON"
+    loop "Streaming Chunks"
+        Upstream-->>Client: "Chunked UTF-8 bytes / Gradio cumulative buffer"
+        Client->>Client: "Decode partial UTF-8 & CRLF / Diff cumulative text"
+        Client-->>UI: "event: token { text, model }"
+    end
+    opt "RAG Citations Available (Local FastAPI)"
+        Upstream-->>Client: "Validated Source Metadata"
+        Client-->>UI: "event: citation { citations }"
+    end
+    alt "Normal Completion"
+        Upstream-->>Client: "Final stop + token usage"
+        Client-->>UI: "event: done { model, statistics }"
+    else "Upstream Error or Premature EOF"
+        Client-->>UI: "event: error or FormatException (Never fake done)"
+    else "User Taps Stop Generation"
+        UI->>Client: "CancelToken.cancel() / browser abort"
+        Client->>Upstream: "Abort upstream fetch & cancel GPU/Ollama work"
+        Note over Upstream: "Release active inference slot (4/min quota still applies)"
+    end

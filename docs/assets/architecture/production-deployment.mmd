@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Users["End Users (Over Mobile Data or Internet)"]
+        Browser["Web Browser"]
+        Android["Android APK (app-release.apk, v2 Signed)"]
+    end
+
+    subgraph Deployed["Live Production Infrastructure"]
+        Vercel["Vercel (digital-library-x8wa.vercel.app, Node 26.x)"]
+        SupaAuth["Supabase Auth (rqxfrsshrastphhffszr.supabase.co)"]
+        Drive["External Google Drive Folders (1,255 Catalogue Links)"]
+        HFSpace["HF ZeroGPU Space (shivaraj07/chitti-ai: Qwen3-1.7B)"]
+        Ledger["Space Ephemeral SQLite (4/min, 20/day, 80/day Cap)"]
+    end
+
+    subgraph Pending["Local-Only / Not Hosted in Cloud"]
+        FastAPI["Chitti-AI FastAPI + Ollama (No Public CHITTI_BACKEND_URL)"]
+        StaticPDF["Relative /semester-syllabus/*.pdf Paths (404 on Vercel)"]
+        DeepLink["Native digitallibrary://auth/callback (Needs Dashboard Allowlist)"]
+    end
+
+    Browser --> Vercel
+    Android -->|"HTTPS Only (180s Timeout)"| Vercel
+    Browser --> SupaAuth
+    Android --> SupaAuth
+    Android -->|"ACTION_VIEW HTTPS"| Drive
+    Vercel -->|"Verify Identity"| SupaAuth
+    Vercel -->|"Signed General & Library Inference"| HFSpace
+    HFSpace --> Ledger
+    Vercel -.->|"503 backend_unavailable on /documents/*"| FastAPI
+    Vercel -.->|"Missing static PDF assets"| StaticPDF
+    SupaAuth -.->|"Pending live account test"| DeepLink

@@ -14,6 +14,10 @@ These are implemented controls and known gaps, not a penetration-test certificat
 
 Sources: [gateway](../Digital-Library/src/lib/chitti/server.js), [native network client](../Digital-Library-Mobile/lib/src/core/network/api_client.dart), [local auth](../Chitti-AI/src/chitti_ai/core/auth.py).
 
+![Authentication and authorization flow](assets/architecture/auth-flow.svg)
+
+*Editable Mermaid source: [`auth-flow.mmd`](assets/architecture/auth-flow.mmd).*
+
 ## Signed cloud requests
 
 Only the server knows `CHITTI_CLOUD_SECRET`. HMAC-SHA256 binds the JSON body, subject, timestamp and random nonce. The Space verifies signatures with a constant-time comparison, rejects requests older than 120 seconds or more than 15 seconds ahead, and rejects duplicate nonces transactionally before GPU allocation.

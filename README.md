@@ -46,27 +46,11 @@ The website supports the configured JNTU university/regulation combinations, sub
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Web[Next.js web client] -->|Cookie session| Gateway[Shared Next.js gateway on Vercel]
-    Mobile[Native Flutter client] -->|Bearer token| Gateway
-    Web --> Auth[Supabase Auth]
-    Mobile --> Auth
-    Gateway -->|Verify identity| Auth
-    Gateway --> Catalog[Versioned academic JSON sources]
-    Gateway -->|Signed General and Library requests| Cloud[Hugging Face ZeroGPU: Qwen3]
-    Cloud -->|Stream deltas| Gateway
-    Gateway -.->|Document requests: separate hosting required| Local[FastAPI and local Ollama]
-    Local --> Retrieval[Extraction, embeddings and retrieval]
-    Retrieval --> SQLite[Local SQLite and files]
-    Retrieval -.->|Configured alternative| Supabase[Supabase PostgreSQL, pgvector and private Storage]
-    Gateway -->|JSON or SSE| Web
-    Gateway -->|JSON or SSE| Mobile
-```
+![Digital Library system architecture connecting Next.js web client, native Flutter client, shared Vercel gateway, Supabase Auth, Hugging Face ZeroGPU chat, and local/separate-host document RAG](docs/assets/architecture/system-architecture.svg)
 
-**Solid cloud path:** the deployed website, shared authentication and ZeroGPU text inference. **Dashed paths:** implemented integrations requiring a reachable document service and verified storage configuration. Academic catalogue data is served from the website’s JSON sources—not from invented Supabase academic tables.
+**Solid path:** deployed website, shared authentication, academic JSON catalogue, and signed ZeroGPU text inference. **Dashed path:** implemented document RAG integrations requiring a separately hosted FastAPI/Ollama service and verified storage configuration. Academic catalogue data is served from the website’s JSON sources—not from invented Supabase academic tables.
 
-[Architecture and trade-offs](docs/ARCHITECTURE.md) · [API contracts](docs/API.md) · [Security boundaries](docs/SECURITY.md)
+[Architecture and detailed diagrams](docs/ARCHITECTURE.md) · [Editable Mermaid source](docs/assets/architecture/system-architecture.mmd) · [API contracts](docs/API.md) · [Security boundaries](docs/SECURITY.md)
 
 ## Chitti AI
 

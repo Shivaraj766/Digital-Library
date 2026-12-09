@@ -16,26 +16,19 @@ This document describes source inspected on **9 December 2026**. “Implemented�
 
 The root Git repository tracks the first three projects. The cloud clone is ignored locally and maintained in its [own Hugging Face repository](https://huggingface.co/spaces/shivaraj07/chitti-ai/tree/main). It is not a Git submodule.
 
+![Complete Digital Library system architecture](assets/architecture/system-architecture.svg)
+
+### Web and Flutter shared gateway
+
+![Web and Flutter shared backend architecture](assets/architecture/shared-backend.svg)
+
+Editable Mermaid sources: [`system-architecture.mmd`](assets/architecture/system-architecture.mmd) · [`shared-backend.mmd`](assets/architecture/shared-backend.mmd). See also [Authentication flow](SECURITY.md#shared-identity) and [Production deployment architecture](DEPLOYMENT.md#production-topology).
+
 ## Chitti request flow
 
-```mermaid
-flowchart TD
-    Request[Web or mobile chat request] --> Verify[Gateway verifies cookie or bearer credentials]
-    Verify --> Mode{Requested mode and document IDs}
-    Mode -->|General or Library with cloud provider| Context[Gateway builds bounded catalogue context for Library]
-    Context --> Sign[HMAC envelope: body, verified identity, timestamp, nonce]
-    Sign --> Admit[Space verifies signature, expiry, replay and quota]
-    Admit --> GPU[ZeroGPU: Qwen3 via Transformers and PyTorch]
-    GPU --> Adapter[Gradio cumulative text becomes SSE deltas]
-    Mode -->|Documents, or local provider| Local[FastAPI auth and ownership checks]
-    Local --> Retrieve[Retrieve eligible context and budget prompt]
-    Retrieve --> Ollama[Local Ollama generation]
-    Ollama --> Citations[Validate citations against retrieved chunks]
-    Citations --> Events[Token, citation, done or error events]
-    Adapter --> Events
-    Events --> Client[Client renders text and completion state]
-    Client -.->|Stop or disconnect| Cleanup[Cancel upstream work and release resources]
-```
+![Chitti AI local and cloud inference architecture](assets/architecture/chitti-inference.svg)
+
+*Editable Mermaid source: [`chitti-inference.mmd`](assets/architecture/chitti-inference.mmd) · Streaming & cancellation lifecycle: [`sse-streaming.svg`](assets/architecture/sse-streaming.svg) ([API contract](API.md#sse-contract)).*
 
 General chat can be anonymous. If credentials are explicitly supplied and invalid, the gateway rejects them instead of downgrading to anonymous access. Document requests require a verified identity. User IDs and privileged headers from the request body are not trusted.
 
@@ -51,22 +44,9 @@ Cloud Library mode ranks existing syllabus records by keyword match, includes at
 
 ### Document intelligence pipeline
 
-```mermaid
-flowchart LR
-    Upload[Authenticated upload] --> Validate[Size, filename, format and content checks]
-    Validate --> Extract[PDF, DOCX, TXT or PPTX extraction]
-    Extract --> Chunk[Chunks with source and page metadata]
-    Chunk --> Embed[Ollama all-minilm embeddings]
-    Embed --> Store{Configured store}
-    Store --> SQLite[SQLite vectors and local files]
-    Store --> Supabase[PostgreSQL pgvector and private Storage]
-    Query[Authenticated question] --> Scope[Authorize selected document IDs]
-    Scope --> Search[Semantic and keyword retrieval]
-    SQLite --> Search
-    Supabase --> Search
-    Search --> Budget[Diverse chunks within context budget]
-    Budget --> Generate[Grounded generation and validated citations]
-```
+![Document RAG processing pipeline](assets/architecture/document-rag.svg)
+
+*Editable Mermaid source: [`document-rag.mmd`](assets/architecture/document-rag.mmd).*
 
 The backend limits uploads to 10 MiB and selected documents to five by default. It tracks extraction, chunking, embedding and indexing progress, detects duplicate uploads per owner, and can prepare hierarchical summaries for larger documents. Missing evidence can produce an explicit abstention. A conversation identifier associates selected documents; it is not a persistent chat-history browsing feature.
 

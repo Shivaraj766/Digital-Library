@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 554" width="1200" height="554" role="img" aria-labelledby="title desc">
+  <title id="title">Document RAG Processing Pipeline</title>
+  <desc id="desc">Owner-scoped upload, extraction, all-minilm:22m indexing, injection shielding, and validated citations</desc>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071527"/>
+      <stop offset="55%" stop-color="#040D1B"/>
+      <stop offset="100%" stop-color="#020611"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="553" rx="18" fill="url(#canvasBg)" stroke="#1E293B"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Document RAG Processing Pipeline</text>
+  <text x="28" y="58" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Owner-scoped upload, extraction, all-minilm:22m indexing, injection shielding, and validated citations</text>
+  <g transform="translate(660, 22)">
+    <rect x="0" y="0" width="512" height="32" rx="8" fill="#0B162B" stroke="#1E293B"/>
+    <line x1="16" y1="16" x2="40" y2="16" stroke="#22D3EE" stroke-width="2.4"/>
+    <text x="48" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Deployed Production</text>
+    <line x1="184" y1="16" x2="208" y2="16" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="216" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Local / Separate Host</text>
+    <circle cx="368" cy="16" r="4.5" fill="#34D399"/>
+    <text x="380" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Verified Boundary</text>
+  </g>
+  <line x1="28" y1="74" x2="1172" y2="74" stroke="#1E293B" stroke-width="1"/>
+  <rect x="28" y="94" width="1144" height="198" rx="14" fill="#061224" fill-opacity="0.55" stroke="#D97706" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="42" y="115" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">INGESTION &amp; INDEXING PIPELINE (CHITTI-AI LOCAL / SEPARATE FASTAPI HOST)</text>
+  <rect x="28" y="316" width="1144" height="218" rx="14" fill="#061224" fill-opacity="0.55" stroke="#0E7490" stroke-width="1.3"/>
+  <text x="42" y="337" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">OWNER-SCOPED RETRIEVAL, GROUNDING &amp; CITATION PIPELINE</text>
+  <rect x="48" y="134" width="232" height="138" rx="12" fill="#131C2E" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(60,146) scale(0.84)"><path d="M6.5 3h7l4 4v14h-11z" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 3v4h4" fill="none" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="12" x2="15" y2="12" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="16" x2="14" y2="16" stroke="#FBBF24" stroke-width="1.6"/></g>
+  <text x="86" y="160" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">1. Upload &amp; Validate</text>
+  <rect x="205.6" y="246.0" width="64.4" height="18" rx="9" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="237.8" y="258.5" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">VALIDATE</text>
+  <text x="62" y="180" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Authenticated POST /upload</text>
+  <text x="62" y="196" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">PDF, DOCX, TXT, PPTX</text>
+  <text x="62" y="212" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Max 10 MiB; archive cap</text>
+  <text x="62" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Per-owner duplicate check</text>
+  <rect x="312" y="134" width="240" height="138" rx="12" fill="#131C2E" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(324,146) scale(0.84)"><path d="M6.5 3h7l4 4v14h-11z" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 3v4h4" fill="none" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="12" x2="15" y2="12" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="16" x2="14" y2="16" stroke="#FBBF24" stroke-width="1.6"/></g>
+  <text x="350" y="160" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">2. Extract &amp; Chunk</text>
+  <rect x="483.9" y="246.0" width="58.1" height="18" rx="9" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="512.9" y="258.5" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">EXTRACT</text>
+  <text x="326" y="180" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">PyMuPDF, python-docx, pptx</text>
+  <text x="326" y="196" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">180-220 tokens per chunk</text>
+  <text x="326" y="212" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">30-token overlap + page meta</text>
+  <text x="326" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Empty scans flagged cleanly</text>
+  <rect x="584" y="134" width="244" height="138" rx="12" fill="#131C2E" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(596,146) scale(0.84)"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#FBBF24" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="#FBBF24" stroke-width="1.4"/><line x1="9" y1="2.5" x2="9" y2="6" stroke="#FBBF24" stroke-width="1.6"/><line x1="15" y1="2.5" x2="15" y2="6" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="18" x2="9" y2="21.5" stroke="#FBBF24" stroke-width="1.6"/><line x1="15" y1="18" x2="15" y2="21.5" stroke="#FBBF24" stroke-width="1.6"/><line x1="2.5" y1="12" x2="6" y2="12" stroke="#FBBF24" stroke-width="1.6"/><line x1="18" y1="12" x2="21.5" y2="12" stroke="#FBBF24" stroke-width="1.6"/></g>
+  <text x="622" y="160" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">3. Embeddings (Ollama)</text>
+  <rect x="766.0" y="246.0" width="52.0" height="18" rx="9" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="792.0" y="258.5" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">EMBED</text>
+  <text x="598" y="180" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Model: all-minilm:22m</text>
+  <text x="598" y="196" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Sequential Semaphore(1)</text>
+  <text x="598" y="212" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Batch size 8, max 256 tokens</text>
+  <text x="598" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">384-d vectors verified</text>
+  <rect x="860" y="134" width="292" height="138" rx="12" fill="#111827" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(872,146) scale(0.84)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="none" stroke="#94A3B8" stroke-width="1.8"/><path d="M4.5 5.5v12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-12" fill="none" stroke="#94A3B8" stroke-width="1.8"/><path d="M4.5 11.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" fill="none" stroke="#94A3B8" stroke-width="1.5"/></g>
+  <text x="898" y="160" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">4. Vector Store</text>
+  <rect x="1083.9" y="145.0" width="58.1" height="18" rx="9" fill="#1E293B" stroke="#64748B" stroke-opacity="0.45"/>
+  <text x="1113.0" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">STORAGE</text>
+  <text x="874" y="180" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">SQLite: vectors + disk files</text>
+  <text x="874" y="196" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Supabase: pgvector + Storage</text>
+  <text x="874" y="212" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Migration SQL reviewed;</text>
+  <text x="874" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">prod RLS check pending</text>
+  <rect x="48" y="356" width="244" height="156" rx="12" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <g transform="translate(60,368) scale(0.84)"><path d="M12 2.5l7 3v5.5c0 4.8-3 8.8-7 10.5-4-1.7-7-5.7-7-10.5V5.5l7-3z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="86" y="382" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">5. Scoped Retrieval</text>
+  <rect x="217.6" y="486.0" width="64.4" height="18" rx="9" fill="#0C4A6E" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="249.8" y="498.5" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">ISOLATED</text>
+  <text x="62" y="402" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Max 5 doc IDs / conversation</text>
+  <text x="62" y="418" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Strict user_id owner filter</text>
+  <text x="62" y="434" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Hybrid vector + keyword rank</text>
+  <text x="62" y="450" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Bounded context budget</text>
+  <rect x="324" y="356" width="260" height="156" rx="12" fill="#0B243B" stroke="#22D3EE" stroke-width="1.6" />
+  <g transform="translate(336,368) scale(0.84)"><path d="M12 2.5l7 3v5.5c0 4.8-3 8.8-7 10.5-4-1.7-7-5.7-7-10.5V5.5l7-3z" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="362" y="382" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">6. Injection Shield</text>
+  <rect x="515.9" y="486.0" width="58.1" height="18" rx="9" fill="#064E3B" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="544.9" y="498.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">GUARDED</text>
+  <text x="338" y="402" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Wrap chunks in</text>
+  <text x="338" y="418" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">&lt;untrusted_document_context&gt;</text>
+  <text x="338" y="434" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Tag boundary neutralization</text>
+  <text x="338" y="450" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Hierarchical long summary</text>
+  <rect x="616" y="356" width="256" height="156" rx="12" fill="#131C2E" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <g transform="translate(628,368) scale(0.84)"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#FBBF24" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="#FBBF24" stroke-width="1.4"/><line x1="9" y1="2.5" x2="9" y2="6" stroke="#FBBF24" stroke-width="1.6"/><line x1="15" y1="2.5" x2="15" y2="6" stroke="#FBBF24" stroke-width="1.6"/><line x1="9" y1="18" x2="9" y2="21.5" stroke="#FBBF24" stroke-width="1.6"/><line x1="15" y1="18" x2="15" y2="21.5" stroke="#FBBF24" stroke-width="1.6"/><line x1="2.5" y1="12" x2="6" y2="12" stroke="#FBBF24" stroke-width="1.6"/><line x1="18" y1="12" x2="21.5" y2="12" stroke="#FBBF24" stroke-width="1.6"/></g>
+  <text x="654" y="382" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">7. Grounded LLM</text>
+  <rect x="810.0" y="367.0" width="52.0" height="18" rx="9" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="836.0" y="379.5" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">CHITTI</text>
+  <text x="630" y="402" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Ollama chitti:v0.1</text>
+  <text x="630" y="418" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Uses retrieved evidence only</text>
+  <text x="630" y="434" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Missing-info abstention</text>
+  <text x="630" y="450" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Single active slot gate</text>
+  <rect x="904" y="356" width="248" height="156" rx="12" fill="#092B2B" stroke="#34D399" stroke-width="1.6" />
+  <g transform="translate(916,368) scale(0.84)"><path d="M4 7h12M4 12h16M4 17h10" fill="none" stroke="#34D399" stroke-width="1.9" stroke-linecap="round"/><path d="M16 14.5l3.5 2.5-3.5 2.5" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="942" y="382" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">8. Citation Verify</text>
+  <rect x="1090.0" y="367.0" width="52.0" height="18" rx="9" fill="#064E3B" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="1116.0" y="379.5" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">CITED</text>
+  <text x="918" y="402" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Cross-check chunk metadata</text>
+  <text x="918" y="418" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Suppress on abstention</text>
+  <text x="918" y="434" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Emit citation + done SSE</text>
+  <path d="M 280 203 L 312 203" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,4"/>
+  <path d="M 552 203 L 584 203" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,4"/>
+  <path d="M 828 203 L 860 203" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowSlate)" stroke-dasharray="6,4"/>
+  <path d="M 1006 272 L 1006 304 L 170 304 L 170 356" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)" stroke-dasharray="6,4"/>
+  <rect x="535.9" y="294.0" width="104.2" height="20" rx="6" fill="#071426" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="588.0" y="308.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">Indexed chunks</text>
+  <path d="M 292 434 L 324 434" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 584 434 L 616 434" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 872 434 L 904 434" fill="none" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+</svg>

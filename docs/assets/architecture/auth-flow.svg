@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" width="1200" height="626" role="img" aria-labelledby="title desc">
+  <title id="title">Authentication &amp; Authorization Flow</title>
+  <desc id="desc">Fail-closed Supabase verification across web cookies, mobile bearer tokens, and downstream signatures</desc>
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071527"/>
+      <stop offset="55%" stop-color="#040D1B"/>
+      <stop offset="100%" stop-color="#020611"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="625" rx="18" fill="url(#canvasBg)" stroke="#1E293B"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Authentication &amp; Authorization Flow</text>
+  <text x="28" y="58" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Fail-closed Supabase verification across web cookies, mobile bearer tokens, and downstream signatures</text>
+  <g transform="translate(660, 22)">
+    <rect x="0" y="0" width="512" height="32" rx="8" fill="#0B162B" stroke="#1E293B"/>
+    <line x1="16" y1="16" x2="40" y2="16" stroke="#22D3EE" stroke-width="2.4"/>
+    <text x="48" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Deployed Production</text>
+    <line x1="184" y1="16" x2="208" y2="16" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="216" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Local / Separate Host</text>
+    <circle cx="368" cy="16" r="4.5" fill="#34D399"/>
+    <text x="380" y="20" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Verified Boundary</text>
+  </g>
+  <line x1="28" y1="74" x2="1172" y2="74" stroke="#1E293B" stroke-width="1"/>
+  <rect x="38.0" y="96" width="228" height="48" rx="10" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <text x="152" y="117" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Web / Flutter Client</text>
+  <text x="152" y="134" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Browser Cookie or Bearer JWT</text>
+  <line x1="152" y1="144" x2="152" y2="536" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="300.0" y="96" width="228" height="48" rx="10" fill="#092B2B" stroke="#34D399" stroke-width="1.6" />
+  <text x="414" y="117" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Supabase Auth</text>
+  <text x="414" y="134" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">rqxfrsshrastphhffszr</text>
+  <line x1="414" y1="144" x2="414" y2="536" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="572.0" y="96" width="228" height="48" rx="10" fill="#0B243B" stroke="#22D3EE" stroke-width="1.6" />
+  <text x="686" y="117" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Next.js API Gateway</text>
+  <text x="686" y="134" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">server.js + route handlers</text>
+  <line x1="686" y1="144" x2="686" y2="536" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="874.0" y="96" width="228" height="48" rx="10" fill="#111827" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="988" y="117" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">HF Space / FastAPI</text>
+  <text x="988" y="134" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Downstream AI Service</text>
+  <line x1="988" y1="144" x2="988" y2="536" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="152" y1="178" x2="414" y2="178" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="154.1" y="158.0" width="257.8" height="17" rx="5" fill="#071426" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="283.0" y="170.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">1. Email/password login or PKCE refresh</text>
+  <line x1="414" y1="212" x2="152" y2="212" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)" stroke-dasharray="6,4"/>
+  <rect x="132.4" y="192.0" width="301.2" height="17" rx="5" fill="#071426" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="283.0" y="204.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">2. Session cookie (SSR) or Bearer access token</text>
+  <line x1="152" y1="248" x2="686" y2="248" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="290.1" y="228.0" width="257.8" height="17" rx="5" fill="#071426" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="419.0" y="240.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">3. API request (client user_id ignored)</text>
+  <line x1="686" y1="282" x2="414" y2="282" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <rect x="430.4" y="262.0" width="239.2" height="17" rx="5" fill="#071426" stroke="#22D3EE" stroke-opacity="0.35"/>
+  <text x="550.0" y="274.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">4. supabase.auth.getUser(exactToken)</text>
+  <rect x="64" y="304" width="1072" height="104" rx="14" fill="#061224" fill-opacity="0.55" stroke="#EF4444" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <text x="78" y="325" fill="#FCA5A5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">FAIL-CLOSED BRANCH: MALFORMED OR EXPIRED CREDENTIALS</text>
+  <line x1="414" y1="354" x2="686" y2="354" stroke="#F87171" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,4"/>
+  <rect x="439.7" y="334.0" width="220.6" height="17" rx="5" fill="#071426" stroke="#F87171" stroke-opacity="0.35"/>
+  <text x="550.0" y="346.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">5a. Invalid / expired token error</text>
+  <line x1="686" y1="388" x2="152" y2="388" stroke="#F87171" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,4"/>
+  <rect x="218.8" y="368.0" width="400.4" height="17" rx="5" fill="#071426" stroke="#F87171" stroke-opacity="0.35"/>
+  <text x="419.0" y="380.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">5b. 401 Unauthorized (never downgrades to cookie or anonymous)</text>
+  <rect x="64" y="422" width="1072" height="104" rx="14" fill="#061224" fill-opacity="0.55" stroke="#059669" stroke-width="1.3"/>
+  <text x="78" y="443" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">VERIFIED BRANCH &amp; DOWNSTREAM IDENTITY PROPAGATION</text>
+  <line x1="414" y1="472" x2="686" y2="472" stroke="#34D399" stroke-width="2" marker-end="url(#arrowGreen)" stroke-dasharray="6,4"/>
+  <rect x="455.2" y="452.0" width="189.6" height="17" rx="5" fill="#071426" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="550.0" y="464.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">6a. Verified user.id + email</text>
+  <line x1="686" y1="506" x2="988" y2="506" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <rect x="593.4" y="486.0" width="487.2" height="17" rx="5" fill="#071426" stroke="#22D3EE" stroke-opacity="0.35"/>
+  <text x="837.0" y="498.0" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">6b. HMAC signature (ZeroGPU) or X-Verified-User-Id + Shared Secret (FastAPI)</text>
+  <rect x="70" y="546" width="1060" height="62" rx="12" fill="#0C1E35" stroke="#38BDF8" stroke-width="1.6" />
+  <g transform="translate(82,558) scale(0.84)"><path d="M12 2.5l7 3v5.5c0 4.8-3 8.8-7 10.5-4-1.7-7-5.7-7-10.5V5.5l7-3z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="108" y="572" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">Client Recovery &amp; Privacy Guarantees</text>
+  <text x="84" y="592" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Flutter ApiClient runs single-flight session refresh and allows max 1 retry on 401 (multipart FormData excluded). Account switch or logout clears private chat &amp; doc state.</text>
+</svg>

@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph Clients["Client Applications"]
+        Web["Next.js 16 Browser UI (Server Actions + SSR Cookies)"]
+        Flutter["Flutter Native App (SecureSessionStorage + ApiClient)"]
+    end
+
+    subgraph AuthLayer["Identity & Recovery"]
+        Supa["Supabase Auth (Email/Password & PKCE)"]
+        WebAuth["/auth/confirm (Token Hash Exchange)"]
+        MobileAuth["digitallibrary://auth/callback (Single-Flight 401 Refresh)"]
+    end
+
+    subgraph Gateway["Shared Next.js API Gateway (/api/*)"]
+        Academic["Public Academic Routes (/api/health, /api/syllabus, /api/subjects)"]
+        ChittiHealth["GET /api/chitti/health (Optional Auth)"]
+        ChittiChat["POST /api/chitti/chat & /chat/stream (180s maxDuration)"]
+        ChittiDocs["/api/chitti/documents/* (Required Auth)"]
+        Guard["requireAuth / getOptionalAuth (getUser Fail-Closed)"]
+    end
+
+    subgraph Providers["Downstream Providers"]
+        Cloud["Hugging Face ZeroGPU (General & Library)"]
+        FastAPI["Chitti-AI FastAPI (Documents & Local Chat)"]
+    end
+
+    Web --> WebAuth --> Supa
+    Flutter --> MobileAuth --> Supa
+    Web -->|"HTTP-only Cookies"| Gateway
+    Flutter -->|"Authorization Bearer JWT"| Gateway
+    ChittiHealth --> Guard
+    ChittiChat --> Guard
+    ChittiDocs --> Guard
+    Guard -->|"Verify exact token"| Supa
+    ChittiChat -->|"CHITTI_PROVIDER=huggingface"| Cloud
+    ChittiChat -.->|"mode=documents or local"| FastAPI
+    ChittiDocs -.->|"CHITTI_BACKEND_URL"| FastAPI

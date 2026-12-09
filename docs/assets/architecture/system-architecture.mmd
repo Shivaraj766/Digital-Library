@@ -1,0 +1,26 @@
+flowchart LR
+    Web["Next.js Web Client (App Router + React 19)"]
+    Mobile["Flutter Mobile Client (Riverpod + GoRouter + Dio)"]
+    Auth["Supabase Auth (Cookie SSR & Bearer JWT)"]
+    Gateway["Shared Next.js Gateway (Vercel: digital-library-x8wa)"]
+    Catalog["Academic JSON Store (syllabus_final.json + Drive Links)"]
+    Cloud["HF ZeroGPU Space (shivaraj07/chitti-ai: Qwen3-1.7B)"]
+    LocalAI["Local Chitti-AI FastAPI (Loopback 127.0.0.1:8000)"]
+    Ollama["Local Ollama Runtime (chitti:v0.1 + all-minilm:22m)"]
+    SQLite["SQLite Vectors & Files (Default Local Store)"]
+    SupaDB["Supabase Postgres pgvector & Private Storage (Migration Defined)"]
+
+    Web -->|"Cookie session"| Gateway
+    Mobile -->|"Bearer access token"| Gateway
+    Web --> Auth
+    Mobile --> Auth
+    Gateway -->|"Verify token (getUser)"| Auth
+    Gateway -->|"Public syllabus & subjects"| Catalog
+    Gateway -->|"HMAC-SHA256 General/Library"| Cloud
+    Cloud -->|"Gradio stream deltas -> SSE"| Gateway
+    Gateway -.->|"Documents / Local provider (separate host needed)"| LocalAI
+    LocalAI -->|"Generate + embed"| Ollama
+    LocalAI --> SQLite
+    LocalAI -.->|"Configured alternative"| SupaDB
+    Gateway -->|"JSON or SSE events"| Web
+    Gateway -->|"JSON or SSE events"| Mobile
